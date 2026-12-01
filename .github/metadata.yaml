@@ -1,0 +1,8 @@
+description: "Indexed-collection protocol hierarchy with borrowing accessors that support move-only elements and containers for Swift."
+topics:
+  - primitives
+  - collection
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
