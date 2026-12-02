@@ -72,13 +72,13 @@ extension `Collection Tests`.`A conformer's own count is used wherever the colle
     }
 
     #if TaggedCollection
-    @Test
-    func `a tagged collection reads the stored count without stepping`() {
-        let stored = Stored(Swift.Array(0..<10_000))
-        let nodes = Tagged<Node, Stored>(_unchecked: stored)
-        #expect(nodes.count == Index::Index<Node>.Count(_unchecked: Cardinal(10_000)))
-        #expect(stored.steps.taken == 0)
-    }
+        @Test
+        func `a tagged collection reads the stored count without stepping`() {
+            let stored = Stored(Swift.Array(0..<10_000))
+            let nodes = Tagged<Node, Stored>(_unchecked: stored)
+            #expect(nodes.count == Index::Index<Node>.Count(_unchecked: Cardinal(10_000)))
+            #expect(stored.steps.taken == 0)
+        }
     #endif
 
     @Test
