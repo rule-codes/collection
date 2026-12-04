@@ -12,16 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(
-            name: "Collection TaggedCollection Test Support",
-            targets: ["Collection TaggedCollection Test Support"]
-        ),
         .library(name: "Collection", targets: ["Collection"]),
-
-        .library(
-            name: "Collection Foundation Integration",
-            targets: ["Collection Foundation Integration"]
-        ),
         .library(name: "Collection Test Support", targets: ["Collection Test Support"]),
     ],
     traits: [
@@ -80,13 +71,6 @@ let package = Package(
             ],
             path: "Tests/Absorbed swift-tagged-collection Tests"
         ),
-        .target(
-            name: "Collection TaggedCollection Test Support",
-            dependencies: [
-                .target(name: "Collection", condition: .when(traits: ["TaggedCollection"]))
-            ],
-            path: "Tests/Collection TaggedCollection Test Support"
-        ),
         .testTarget(
             name: "Collection Selection Tests",
             dependencies: [
@@ -113,23 +97,10 @@ let package = Package(
             ],
             path: "Sources/Collection"
         ),
-
-        .target(
-            name: "Collection Foundation Integration",
-            dependencies: [
-                .target(name: "Collection")
-            ],
-            path: "Sources/Collection Foundation Integration"
-        ),
         .target(
             name: "Collection Test Support",
             dependencies: [
-                .target(name: "Collection"),
-                .product(name: "Index", package: "index"),
-                .product(name: "Iterator", package: "iterator"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Sequence", package: "sequence"),
-                .product(name: "Tagged", package: "tagged"),
+                .target(name: "Collection")
             ],
             path: "Tests/Support"
         ),
@@ -140,6 +111,7 @@ let package = Package(
                 .target(name: "Collection Test Support"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Index", package: "index"),
+                .product(name: "Iterator", package: "iterator"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Sequence", package: "sequence"),
                 .product(name: "Tagged", package: "tagged"),

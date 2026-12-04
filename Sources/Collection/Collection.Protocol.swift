@@ -50,7 +50,8 @@ extension Collection.`Protocol` where Self: ~Copyable {
     public var isEmpty: Bool { startIndex == endIndex }
 
     @inlinable
-
+    // swift-linter:disable:next compound identifier
+    // REASON: mirrors `Swift.Collection.formIndex(after:)`, the standard library name for advancing an index in place.
     public func formIndex(after i: inout Index) {
         i = index(after: i)
     }

@@ -1,9 +1,4 @@
 public import Collection
-public import Index
-public import Iterator
-public import Ordinal
-internal import Sequence
-public import Tagged
 
 extension Collection {
 
