@@ -27,7 +27,7 @@ public struct __CollectionRotated<Base: RandomAccessCollection>: RandomAccessCol
             let normalized =
                 startOffset.difference.polarity == .negative && remainder != 0
                 ? UInt(count) - remainder : remainder
-            self._offset = Index::Index<Base.Element>.Offset(Int(normalized))
+            self._offset = Index::Index<Base.Element>.Offset(exactly: Int(normalized))
         }
     }
 }
@@ -60,7 +60,7 @@ extension Collection.Rotated {
     public func index(_ i: Index::Index<Base.Element>, offsetBy distance: Int) -> Index::Index<Base.Element> {
         let result: Index::Index<Base.Element>
         do throws(Ordinal.Error) {
-            result = try i + Index::Index<Base.Element>.Offset(distance)
+            result = try i + Index::Index<Base.Element>.Offset(exactly: distance)
         } catch {
             preconditionFailure("Index offset out of bounds")
         }

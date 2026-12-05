@@ -212,7 +212,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
 {
     @Test(arguments: [-1, -4, Int.min, Int.max])
     func `signed offsets normalize without integer overflow`(_ offset: Int) {
-        let rotated = Collection.Rotated(base: [0, 1, 2], startOffset: .init(offset))
+        let rotated = Collection.Rotated(base: [0, 1, 2], startOffset: .init(exactly: offset))
         let remainder = offset % 3
         let normalized = remainder < 0 ? remainder + 3 : remainder
         #expect(Array(rotated) == (0..<3).map { ($0 + normalized) % 3 })
