@@ -34,9 +34,9 @@ extension Collection.`Protocol` where Self: ~Copyable {
         borrowing get {
             var i = startIndex
             let end = endIndex
-            var n = Cardinal(0)
+            var n = Cardinal.zero
             while i < end {
-                n += Cardinal(1)
+                n += Cardinal.one
                 i = index(after: i)
             }
             return Index::Index<Element>.Count(_unchecked: n)
