@@ -1,6 +1,6 @@
 # collection
 
-Use this package when a type gives multipass, index-based access to its elements, including types that are `~Copyable` or hold `~Copyable` elements. Conform to `Collection.Protocol`, then refine to `Collection.Bidirectional`, `Collection.Access.Random`, `Collection.Slice.Protocol` or `Collection.Remove.Last` as far as the type allows. For iteration without indices, conform to `Sequence.Borrowing.Protocol` from swift-sequence instead. To read a standard `RandomAccessCollection` from a different start, wrap it in `Collection.Rotated<Base>`.
+Use this package when a type gives multipass, index-based access to its elements, including types that are `~Copyable` or hold `~Copyable` elements. Conform to `Collection.Protocol`, then refine to `Collection.Bidirectional`, `Collection.Access.Random`, `Collection.Slice.Protocol` or `Collection.Remove.Last` as far as the type allows. For iteration without indices, conform to `Sequence.Borrowing.Protocol` from sequence instead. To read a standard `RandomAccessCollection` from a different start, wrap it in `Collection.Rotated<Base>`.
 
 ## Laws
 
