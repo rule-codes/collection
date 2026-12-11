@@ -9,6 +9,8 @@ extension Collection.Remove {
 
         @inlinable
         @_lifetime(borrow base)
+        // swift-linter:disable:next unsafe pointer in public signature
+        // REASON: the view borrows the caller's storage through this pointer; removal in place needs a mutable address no span offers for a noncopyable base.
         public init(_ base: UnsafeMutablePointer<Base>) {
             unsafe _base = base
         }

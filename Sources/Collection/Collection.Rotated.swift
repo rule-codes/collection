@@ -86,7 +86,7 @@ extension Collection.Rotated {
             preconditionFailure("Index out of range")
         }
         return base[
-            base.index(base.startIndex, offsetBy: Int(bitPattern: physicalIndex.position.rawValue))
+            base.index(base.startIndex, offsetBy: Int(bitPattern: physicalIndex.position))
         ]
     }
 }
