@@ -4,6 +4,7 @@
     public import Predicate
 
     extension Repetition where Bounds: Cardinal.Range {
+        @inlinable
         public func end<C: Swift::Collection>(
             in input: C
         ) throws(Repetition<Bounds, Void>.Error) -> C.Index
@@ -13,6 +14,7 @@
                 return input.index(after: position)
             }
         }
+        @inlinable
         public func callAsFunction<C: Swift::Collection>(
             _ input: C
         ) throws(Repetition<Bounds, Void>.Error) -> C.SubSequence

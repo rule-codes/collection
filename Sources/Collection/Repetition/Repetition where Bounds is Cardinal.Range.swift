@@ -4,6 +4,7 @@
     public import Predicate
 
     extension Repetition where Bounds: Cardinal.Range {
+        @inlinable
         public func end<C: Collection.`Protocol` & ~Copyable>(
             inCollection input: borrowing C
         ) throws(Repetition<Bounds, Void>.Error) -> C.Index

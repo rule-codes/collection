@@ -3,6 +3,7 @@
     public import Cardinal
 
     extension Cardinal.Range {
+        @inlinable
         public func end<C: Collection.`Protocol` & ~Copyable>(
             inCollection input: borrowing C
         ) throws(Repetition<Self, Void>.Error) -> C.Index where C.Index: Escapable {
@@ -18,6 +19,7 @@
     public import Cardinal
 
     extension Cardinal.Range {
+        @inlinable
         public func end<C: Swift::Collection>(
             in input: C
         ) throws(Repetition<Self, Void>.Error) -> C.Index {
@@ -26,6 +28,7 @@
             }
         }
 
+        @inlinable
         public func callAsFunction<C: Swift::Collection>(
             _ input: C
         ) throws(Repetition<Self, Void>.Error) -> C.SubSequence {

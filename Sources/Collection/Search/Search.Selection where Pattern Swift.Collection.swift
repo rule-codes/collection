@@ -2,6 +2,7 @@
     public import Search
 
     extension Search.Selection where Pattern: Swift::Collection, Pattern.Element: Equatable {
+        @inlinable
         public func end<C: Swift::Collection>(in input: C) throws(Search<Pattern>.Error) -> C.Index
         where C.Element == Pattern.Element {
             try end(
@@ -20,6 +21,7 @@
             )
         }
 
+        @inlinable
         public func callAsFunction<C: Swift::Collection>(
             _ input: C
         ) throws(Search<Pattern>.Error) -> C.SubSequence
