@@ -60,27 +60,6 @@ let package = Package(
         ),
     ],
     targets: [
-        .testTarget(
-            name: "Absorbed swift-tagged-collection Tests",
-            dependencies: [
-                .product(name: "Index", package: "index"),
-                .product(name: "Iterator", package: "iterator"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Tagged", package: "tagged"),
-                .target(name: "Collection", condition: .when(traits: ["TaggedCollection"])),
-            ],
-            path: "Tests/Absorbed swift-tagged-collection Tests"
-        ),
-        .testTarget(
-            name: "Collection Selection Tests",
-            dependencies: [
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Predicate", package: "predicate"),
-                .product(name: "Repetition", package: "repetition"),
-                .target(name: "Collection"),
-                .product(name: "Search", package: "search"),
-            ]
-        ),
         .target(
             name: "Collection",
             dependencies: [
@@ -115,21 +94,14 @@ let package = Package(
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Sequence", package: "sequence"),
                 .product(name: "Tagged", package: "tagged"),
-            ],
-            path: "Tests/Collection Tests"
-        ),
-        .testTarget(
-            name: "Consolidated Collection Property Tests",
-            dependencies: [
-                .product(name: "Tagged", package: "tagged"),
-
-                .target(name: "Collection"),
                 .product(name: "Order", package: "order"),
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Property", package: "property"),
-                .product(name: "Iterator", package: "iterator"),
+                .product(name: "Predicate", package: "predicate"),
+                .product(name: "Repetition", package: "repetition"),
+                .product(name: "Search", package: "search"),
             ],
-            path: "Tests/Consolidated swift-collection-property"
+            path: "Tests/Collection Tests"
         ),
     ],
     swiftLanguageModes: [.v6]

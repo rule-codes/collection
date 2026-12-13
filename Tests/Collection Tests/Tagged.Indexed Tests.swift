@@ -100,10 +100,10 @@
         }
 
         @Test func `noncopyable phantom tag does not constrain stored collection`() {
-            let values = Tagged<OwnedTag, IndexedSource<Int>>(IndexedSource([42]))
+            let values = Tagged<Owned, IndexedSource<Int>>(IndexedSource([42]))
             #expect(values[values.startIndex] == 42)
         }
     }
 
-    private struct OwnedTag: ~Copyable {}
+    private struct Owned: ~Copyable {}
 #endif

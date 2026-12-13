@@ -23,7 +23,7 @@
         }
 
         subscript(position: Index) -> Int {
-            elements[Int(bitPattern: position.underlying.rawValue)]
+            elements[Int(bitPattern: position.position)]
         }
 
         subscript(bounds: Range<Index>) -> Self {
@@ -36,8 +36,8 @@
 
         @_lifetime(borrow self)
         borrowing func makeIterator() -> Iterator::Iterator.Chunk<Int> {
-            let start = Int(bitPattern: startIndex.underlying.rawValue)
-            let end = Int(bitPattern: endIndex.underlying.rawValue)
+            let start = Int(bitPattern: startIndex.position)
+            let end = Int(bitPattern: endIndex.position)
             return Iterator::Iterator.Chunk(elements.span.extracting(start..<end))
         }
 

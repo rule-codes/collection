@@ -35,7 +35,7 @@ extension Stored {
     var count: Index.Count { Index.Count(_unchecked: Cardinal(UInt(elements.count))) }
 
     subscript(position: Index) -> Int {
-        elements[Int(bitPattern: position.underlying.rawValue)]
+        elements[Int(bitPattern: position.position)]
     }
 
     func index(after i: Index) -> Index {

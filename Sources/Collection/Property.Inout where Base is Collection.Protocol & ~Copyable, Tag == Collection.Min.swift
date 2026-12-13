@@ -1,18 +1,8 @@
 public import Order
 public import Property
 
-extension Collection.`Protocol` where Self: ~Copyable {
-
-    @inlinable
-    public var max: Property::Property<Collection.Max, Self>.Inout {
-        mutating _read {
-            yield Property::Property<Collection.Max, Self>.Inout(&self)
-        }
-    }
-}
-
 extension Property::Property.Inout
-where Base: Collection.`Protocol` & ~Copyable, Base.Index: Escapable, Tag == Collection.Max {
+where Base: Collection.`Protocol` & ~Copyable, Base.Index: Escapable, Tag == Collection.Min {
 
     @inlinable
     public func index(by comparator: Order::Order.Comparator<Base.Element>) -> Base.Index? {
@@ -22,7 +12,7 @@ where Base: Collection.`Protocol` & ~Copyable, Base.Index: Escapable, Tag == Col
         var bestIndex = index
         index = base.value.index(after: index)
         while index < endIndex {
-            if comparator(base.value[index], base.value[bestIndex]) == .greater {
+            if comparator(base.value[index], base.value[bestIndex]) == .less {
                 bestIndex = index
             }
             index = base.value.index(after: index)
@@ -36,7 +26,7 @@ where
     Base: Collection.`Protocol` & ~Copyable,
     Base.Index: Escapable,
     Base.Element: Swift::Comparable & SendableMetatype,
-    Tag == Collection.Max
+    Tag == Collection.Min
 {
 
     @inlinable
@@ -50,7 +40,7 @@ where
     Base: Collection.`Protocol` & ~Copyable,
     Base.Index: Escapable,
     Base.Element: Copyable,
-    Tag == Collection.Max
+    Tag == Collection.Min
 {
 
     @inlinable
@@ -67,7 +57,7 @@ where
     Base: Collection.`Protocol` & ~Copyable,
     Base.Index: Escapable,
     Base.Element: Copyable & Swift::Comparable & SendableMetatype,
-    Tag == Collection.Max
+    Tag == Collection.Min
 {
 
     @inlinable

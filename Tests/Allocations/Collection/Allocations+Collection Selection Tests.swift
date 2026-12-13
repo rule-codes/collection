@@ -14,13 +14,13 @@
         @Test
         func `Cardinal Range selection by hand`() {
             Self.record("Cardinal.Range.end(inCollection:)", expected: 0) {
-                Benchmark.consume(try? Self.pair.end(inCollection: Self.window))
+                do { Benchmark.consume(try Self.pair.end(inCollection: Self.window)) } catch {}
             }
             Self.record("Cardinal.Range.end(in:)", expected: 0) {
-                Benchmark.consume(try? Self.pair.end(in: Self.numbers))
+                do { Benchmark.consume(try Self.pair.end(in: Self.numbers)) } catch {}
             }
             Self.record("Cardinal.Range.callAsFunction(_:)", expected: 0) {
-                Benchmark.consume(try? Self.pair(Self.numbers))
+                do { Benchmark.consume(try Self.pair(Self.numbers)) } catch {}
             }
         }
 
@@ -28,13 +28,13 @@
         func `Repetition selection by hand`() {
             let small = Repetition(Cardinal(UInt(1))..., operation: Predicate<Int> { $0 < 5 })
             Self.record("Repetition.end(inCollection:)", expected: 0) {
-                Benchmark.consume(try? small.end(inCollection: Self.window))
+                do { Benchmark.consume(try small.end(inCollection: Self.window)) } catch {}
             }
             Self.record("Repetition.end(in:)", expected: 0) {
-                Benchmark.consume(try? small.end(in: Self.numbers))
+                do { Benchmark.consume(try small.end(in: Self.numbers)) } catch {}
             }
             Self.record("Repetition.callAsFunction(_:)", expected: 0) {
-                Benchmark.consume(try? small(Self.numbers))
+                do { Benchmark.consume(try small(Self.numbers)) } catch {}
             }
         }
 
@@ -42,13 +42,13 @@
         func `Search Selection by hand`() {
             let before = Search([7, 3]).selecting(.start)
             Self.record("Search.Selection.end(inCollection:)", expected: 0) {
-                Benchmark.consume(try? before.end(inCollection: Window(Self.numbers)))
+                do { Benchmark.consume(try before.end(inCollection: Window(Self.numbers))) } catch {}
             }
             Self.record("Search.Selection.end(in:)", expected: 0) {
-                Benchmark.consume(try? before.end(in: Self.numbers))
+                do { Benchmark.consume(try before.end(in: Self.numbers)) } catch {}
             }
             Self.record("Search.Selection.callAsFunction(_:)", expected: 0) {
-                Benchmark.consume(try? before(Self.numbers))
+                do { Benchmark.consume(try before(Self.numbers)) } catch {}
             }
         }
 

@@ -31,7 +31,7 @@ extension Collection.Fixture.Source {
 
     @inlinable
     public subscript(_ position: Index::Index<Element>) -> Element {
-        _elements[Int(bitPattern: position.underlying.rawValue)]
+        _elements[Int(bitPattern: position.position)]
     }
 
     @inlinable

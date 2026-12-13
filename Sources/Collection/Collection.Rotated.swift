@@ -3,7 +3,7 @@ public import Index
 public import Ordinal
 public import Tagged
 
-public struct __CollectionRotated<Base: RandomAccessCollection>: RandomAccessCollection {
+public struct __CollectionRotated<Base: RandomAccessCollection> {
     @usableFromInline
     let base: Base
 
@@ -32,7 +32,7 @@ public struct __CollectionRotated<Base: RandomAccessCollection>: RandomAccessCol
     }
 }
 
-extension Collection.Rotated {
+extension Collection.Rotated: Swift::RandomAccessCollection {
 
     @inlinable
     public var startIndex: Index::Index<Base.Element> { .zero }
