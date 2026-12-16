@@ -21,6 +21,7 @@ extension Collection.Remove.View where Base: ~Copyable {
 
     @inlinable
     public mutating func last() -> Base.Element? {
-        unsafe Base.removeLast(&_base.pointee)
+        let base = unsafe _base
+        return unsafe Base.removeLast(&base.pointee)
     }
 }
