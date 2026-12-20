@@ -53,7 +53,7 @@
                 Benchmark.consume(window.max.index())
                 Benchmark.consume(window.min.index())
             }
-            Self.record("Property::Property.Inout.index(by:)", expected: 0) {
+            Self.record("Property::Property.Inout.index(by: Order::Order.Comparator<Base.Element>)", expected: 0) {
                 var window = Self.window
                 Benchmark.consume(window.max.index(by: .descending))
                 Benchmark.consume(window.min.index(by: .descending))
@@ -63,7 +63,7 @@
                 Benchmark.consume(window.max())
                 Benchmark.consume(window.min())
             }
-            Self.record("Property::Property.Inout.callAsFunction(by:)", expected: 0) {
+            Self.record("Property::Property.Inout.callAsFunction(by: Order::Order.Comparator<Base.Element>)", expected: 0) {
                 var window = Self.window
                 Benchmark.consume(window.max(by: .descending))
                 Benchmark.consume(window.min(by: .descending))
@@ -77,8 +77,10 @@
                 Benchmark.consume(window.slice.base.value.count)
             }
             let middle = Self.window.index(after: Self.window.startIndex)
-            Self.record("Collection.Slice.`Protocol`.subscript(_:)", expected: 0) {
+            Self.record("Collection.Slice.`Protocol`.subscript(_: PartialRangeFrom<Index>)", expected: 0) {
                 Benchmark.consume(Self.window[middle...].count)
+            }
+            Self.record("Collection.Slice.`Protocol`.subscript(_: PartialRangeUpTo<Index>)", expected: 0) {
                 Benchmark.consume(Self.window[..<middle].count)
             }
         }
@@ -101,6 +103,40 @@
                     return view.last()
                 }
                 Benchmark.consume(last)
+            }
+        }
+
+        @Test
+        func `Collection Slice Bounded by hand`() {
+            let bounded = Collection.Slice.Bounded([3, 1, 5, 5, 2])
+            let second = bounded.index(after: bounded.startIndex)
+            Self.record("Collection.Slice.Bounded.index(after:)", expected: 0) {
+                Benchmark.consume(bounded.index(after: bounded.startIndex))
+            }
+            Self.record("Collection.Slice.Bounded.subscript(_: Index::Index<Element>)", expected: 0) {
+                Benchmark.consume(bounded[second])
+            }
+            Self.record("Collection.Slice.Bounded.subscript(_: Range<Index::Index<Element>>)", expected: 0) {
+                Benchmark.consume(bounded[second..<bounded.endIndex].startIndex)
+            }
+            Self.record("Collection.Slice.Bounded.makeIterator()", expected: 0) {
+                _ = bounded.makeIterator()
+            }
+        }
+
+        @Test
+        func `Swift Collection extensions by hand`() {
+            let numbers = Self.numbers
+            let needle = [7, 3]
+            let drop: Set<Int> = [1, 4]
+            Self.record("Swift.Collection.firstIndex(of:)", expected: 0) {
+                Benchmark.consume(numbers.firstIndex(of: needle))
+            }
+            Self.record("Swift.Collection.trimming(_:)", expected: 0) {
+                Benchmark.consume(numbers.trimming(drop).count)
+            }
+            Self.record("Swift.Collection.trimming(where:)", expected: 0) {
+                Benchmark.consume(numbers.trimming(where: { $0 < 2 }).count)
             }
         }
     }
