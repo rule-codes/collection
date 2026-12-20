@@ -223,7 +223,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
 extension `Collection Tests`.`Rotated collections preserve indexed elements under normalized offsets`
     .`Rotation preserves empty singleton and extreme offset behavior`
 {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `index before startIndex stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [1, 2, 3], startOffset: .one)
@@ -231,7 +231,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `index after endIndex stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [1, 2, 3], startOffset: .one)
@@ -239,7 +239,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `index offset past endIndex stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [1, 2, 3], startOffset: .one)
@@ -247,7 +247,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `index offset before startIndex stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [1, 2, 3], startOffset: .one)
@@ -255,7 +255,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `subscript at endIndex stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [1, 2, 3], startOffset: .one)
@@ -263,7 +263,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `subscript on an empty rotation stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [Int](), startOffset: .one)
