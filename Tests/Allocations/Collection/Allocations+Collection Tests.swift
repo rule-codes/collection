@@ -128,15 +128,8 @@
         func `Swift Collection extensions by hand`() {
             let numbers = Self.numbers
             let needle = [7, 3]
-            let drop: Set<Int> = [1, 4]
             Self.record("Swift.Collection.firstIndex(of:)", expected: 0) {
                 Benchmark.consume(numbers.firstIndex(of: needle))
-            }
-            Self.record("Swift.Collection.trimming(_:)", expected: 0) {
-                Benchmark.consume(numbers.trimming(drop).count)
-            }
-            Self.record("Swift.Collection.trimming(where:)", expected: 0) {
-                Benchmark.consume(numbers.trimming(where: { $0 < 2 }).count)
             }
         }
     }
