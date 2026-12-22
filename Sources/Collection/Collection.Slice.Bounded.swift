@@ -40,7 +40,7 @@ extension Collection.Slice.Bounded: Collection.`Protocol` {
 
     @inlinable
     public subscript(_ position: Index::Index<Element>) -> Element {
-        precondition(position >= _start && position < _end, "Index out of bounds")
+        precondition(position >= _start && position < _end)
         return _elements[Int(bitPattern: position.position)]
     }
 
@@ -62,7 +62,31 @@ extension Collection.Slice.Bounded: Collection.Slice.`Protocol` {
 
     @inlinable
     public subscript(bounds: Range<Index::Index<Element>>) -> Self {
-        precondition(bounds.lowerBound >= _start && bounds.upperBound <= _end, "Range out of bounds")
+        precondition(bounds.lowerBound >= _start && bounds.upperBound <= _end)
         return Self(_elements: _elements, start: bounds.lowerBound, end: bounds.upperBound)
+    }
+}
+
+extension Collection.Slice.Bounded {
+
+    @usableFromInline
+    var visible: ArraySlice<Element> {
+        _elements[Int(bitPattern: _start.position)..<Int(bitPattern: _end.position)]
+    }
+}
+
+extension Collection.Slice.Bounded: Swift.Equatable where Element: Swift.Equatable {
+
+    @inlinable
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.visible == rhs.visible
+    }
+}
+
+extension Collection.Slice.Bounded: Swift.Hashable where Element: Swift.Hashable {
+
+    @inlinable
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(visible)
     }
 }

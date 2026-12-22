@@ -44,4 +44,37 @@ struct `Collection.Slice.Bounded Tests` {
         #expect(slice.isEmpty)
         #expect(Self.elements(of: slice).isEmpty)
     }
+
+    @Test
+    func `The first element of a slice is the one at its start`() {
+        let slice = Collection.Slice.Bounded<UInt8>([1, 2, 3])
+        #expect(slice[Self.index(1)...].first == 2)
+        #expect(slice[Self.index(3)...].first == nil)
+    }
+
+    @Test
+    func `Advancing an index in place moves it to the next element`() {
+        let slice = Collection.Slice.Bounded<UInt8>([1, 2, 3])
+        var position = slice.startIndex
+        slice.formIndex(after: &position)
+        #expect(slice[position] == 2)
+    }
+
+    @Test
+    func `A visit of a narrowed slice passes only its own elements`() {
+        let slice = Collection.Slice.Bounded<UInt8>([1, 2, 3, 4, 5])
+        var visited: [UInt8] = []
+        slice[Self.index(1)..<Self.index(4)].forEach { visited.append($0) }
+        #expect(visited == [2, 3, 4])
+    }
+
+    @Test
+    func `Slices are equal and hash alike when their own elements are`() {
+        let range = Self.index(1)..<Self.index(3)
+        let one = Collection.Slice.Bounded<UInt8>([1, 2, 3, 4])[range]
+        let other = Collection.Slice.Bounded<UInt8>([9, 2, 3])[range]
+        #expect(one == other)
+        #expect(Swift.Set([one, other]).count == 1)
+        #expect(one != Collection.Slice.Bounded<UInt8>([1, 2, 4])[range])
+    }
 }

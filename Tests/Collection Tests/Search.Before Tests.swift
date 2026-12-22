@@ -41,6 +41,17 @@
             let input = [9, 1, 2, 3, 4][1...]
             #expect(try Search([3, 4]).selecting(.start)(input) == [1, 2])
         }
+
+        @Test
+        func `the end in a collection is the start of the first full delimiter`() throws {
+            let whole = Collection.Slice.Bounded<Int>([9, 1, 2, 3, 4])
+            let input = whole[whole.index(after: whole.startIndex)...]
+            #expect(input[try Search([2, 3]).selecting(.start).end(inCollection: input)] == 2)
+            #expect(input[try Search([2, 3]).selecting(.end).end(inCollection: input)] == 4)
+            #expect(throws: Search<[Int]>.Error.notFound) {
+                _ = try Search([4, 5]).selecting(.start).end(inCollection: input)
+            }
+        }
     }
 
 #endif

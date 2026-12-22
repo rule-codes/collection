@@ -42,17 +42,17 @@ extension Collection.Rotated: Swift::RandomAccessCollection {
 
     @inlinable
     public func index(after i: Index::Index<Base.Element>) -> Index::Index<Base.Element> {
-        precondition(i < endIndex, "Cannot advance past endIndex")
+        precondition(i < endIndex)
         return i.successor.saturating()
     }
 
     @inlinable
     public func index(before i: Index::Index<Base.Element>) -> Index::Index<Base.Element> {
-        precondition(i > startIndex, "Cannot move before startIndex")
+        precondition(i > startIndex)
         do throws(Ordinal.Error) {
             return try i.predecessor.exact()
         } catch {
-            preconditionFailure("Cannot move before startIndex")
+            preconditionFailure()
         }
     }
 
@@ -62,28 +62,28 @@ extension Collection.Rotated: Swift::RandomAccessCollection {
         do throws(Ordinal.Error) {
             result = try i + Index::Index<Base.Element>.Offset(exactly: distance)
         } catch {
-            preconditionFailure("Index offset out of bounds")
+            preconditionFailure()
         }
-        precondition(result <= endIndex, "Index offset out of bounds")
+        precondition(result <= endIndex)
         return result
     }
 
     @inlinable
     public func distance(from start: Index::Index<Base.Element>, to end: Index::Index<Base.Element>) -> Int {
         guard let distance = Int(exactly: (end - start).difference) else {
-            preconditionFailure("The distance between the indices does not fit in Int")
+            preconditionFailure()
         }
         return distance
     }
 
     @inlinable
     public subscript(position: Index::Index<Base.Element>) -> Base.Element {
-        precondition(position < endIndex, "Index out of range")
+        precondition(position < endIndex)
         let physicalIndex: Index::Index<Base.Element>
         do throws(Ordinal.Error) {
             physicalIndex = try (position + _offset) % _count
         } catch {
-            preconditionFailure("Index out of range")
+            preconditionFailure()
         }
         return base[
             base.index(base.startIndex, offsetBy: Int(bitPattern: physicalIndex.position))

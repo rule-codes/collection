@@ -86,27 +86,6 @@
         }
 
         @Test
-        func `Collection Remove by hand`() {
-            Self.record("Collection.Remove.Last.remove", expected: 0) {
-                var window = Self.window
-                Benchmark.consume(window.remove.last())
-            }
-            Self.record("Collection.Remove.View.last()", expected: 0) {
-                var window = Self.window
-                Benchmark.consume(window.remove.last())
-                Benchmark.consume(window.remove.last())
-            }
-            Self.record("Collection.Remove.View.init(_:)", expected: 0) {
-                var window = Self.window
-                let last = unsafe withUnsafeMutablePointer(to: &window) { base in
-                    var view = unsafe Collection.Remove.View(base)
-                    return view.last()
-                }
-                Benchmark.consume(last)
-            }
-        }
-
-        @Test
         func `Collection Slice Bounded by hand`() {
             let bounded = Collection.Slice.Bounded([3, 1, 5, 5, 2])
             let second = bounded.index(after: bounded.startIndex)
@@ -118,6 +97,14 @@
             }
             Self.record("Collection.Slice.Bounded.subscript(_: Range<Index::Index<Element>>)", expected: 0) {
                 Benchmark.consume(bounded[second..<bounded.endIndex].startIndex)
+            }
+            Self.record("Collection.Slice.Bounded.==(_:_:)", expected: 0) {
+                Benchmark.consume(bounded == bounded)
+            }
+            Self.record("Collection.Slice.Bounded.hash(into:)", expected: 0) {
+                var hasher = Hasher()
+                bounded.hash(into: &hasher)
+                Benchmark.consume(hasher.finalize())
             }
             Self.record("Collection.Slice.Bounded.makeIterator()", expected: 0) {
                 _ = bounded.makeIterator()

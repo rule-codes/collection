@@ -2,7 +2,7 @@
     import Collection
     import Iterator
 
-    struct Window: Collection.`Protocol`, Collection.Slice.`Protocol`, Collection.Remove.Last {
+    struct Window: Collection.`Protocol`, Collection.Slice.`Protocol` {
         typealias Element = Int
         typealias Index = Index::Index<Int>
 
@@ -39,13 +39,6 @@
             let start = Int(bitPattern: startIndex.position)
             let end = Int(bitPattern: endIndex.position)
             return Iterator::Iterator.Chunk(elements.span.extracting(start..<end))
-        }
-
-        static func removeLast(_ base: inout Self) -> Int? {
-            guard base.startIndex < base.endIndex else { return nil }
-            let last = Index(_unchecked: Ordinal(base.endIndex.underlying.rawValue - 1))
-            base.endIndex = last
-            return base[last]
         }
     }
 #endif
