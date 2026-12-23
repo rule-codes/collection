@@ -1,0 +1,51 @@
+import Collection
+import Collection_Test_Support
+import Testing
+
+@Suite
+struct `Collection.Windows Tests` {}
+
+extension `Collection.Windows Tests` {
+    @Test
+    func `windows of three move by one element`() throws {
+        let view = try #require(Collection.Windows(base: "abcde", size: 3))
+
+        #expect(view.map { String($0) } == ["abc", "bcd", "cde"])
+    }
+
+    @Test(arguments: 0...7, 1...9)
+    func `the view equals the eager windows and moves both ways`(_ count: Int, _ length: Int) throws {
+        let base = Array(0..<count)
+        let expected = base.filter { $0 + length <= count }.map { Array($0..<$0 + length) }
+        let size = Cardinal(UInt(length))
+        let random = try #require(Collection.Windows(base: base, size: size))
+        let linear = try #require(Collection.Windows(base: base.lazy.filter { _ in true }, size: size))
+        let forward = try #require(Collection.Windows(base: AnyCollection(base), size: size))
+
+        #expect(Collection.Laws.traversal(random, expected) { Array($0) == $1 })
+        #expect(Collection.Laws.traversal(linear, expected) { Array($0) == $1 })
+        #expect(forward.map { Array($0) } == expected)
+    }
+
+    @Test
+    func `a size of zero gives no view`() {
+        #expect(Collection.Windows(base: [1, 2], size: .zero) == nil)
+    }
+
+    @Test
+    func `the largest base is moved over without walking`() throws {
+        let view = try #require(Collection.Windows(base: 0..<Int.max, size: 3))
+
+        #expect(view.count == Int.max - 2)
+        #expect(view.last == Int.max - 3..<Int.max)
+        #expect(view.dropFirst(Int.max - 3).elementsEqual([Int.max - 3..<Int.max]))
+    }
+
+    @Test
+    func `subscript at endIndex stops`() async {
+        await #expect(processExitsWith: .failure) {
+            guard let view = Collection.Windows(base: [1], size: 1) else { return }
+            _ = view[view.endIndex]
+        }
+    }
+}

@@ -51,6 +51,14 @@ extension `Collection.Product Tests` {
     }
 
     @Test
+    func `generic code moves over the largest product without walking`() throws {
+        let product = try #require(Collection.Product(0..<Int.max, 0..<1))
+
+        #expect(product.dropFirst(Int.max - 1).elementsEqual([(Int.max - 1, 0)], by: ==))
+        #expect(product.suffix(1).count == 1)
+    }
+
+    @Test
     func `subscript at endIndex stops`() async {
         await #expect(processExitsWith: .failure) {
             guard let product = Collection.Product([1], [2]) else { return }

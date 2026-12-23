@@ -50,6 +50,21 @@ extension Collection.Product: Swift::Collection {
             ? Index(first: i.first, second: next)
             : Index(first: first.index(after: i.first), second: second.startIndex)
     }
+
+    @inlinable
+    public func index(_ i: Index, offsetBy distance: Int) -> Index {
+        moved(i, by: distance)
+    }
+
+    @inlinable
+    public func index(_ i: Index, offsetBy distance: Int, limitedBy limit: Index) -> Index? {
+        moved(i, by: distance, until: limit)
+    }
+
+    @inlinable
+    public func distance(from start: Index, to end: Index) -> Int {
+        steps(from: start, to: end)
+    }
 }
 
 extension Collection.Product: Swift::BidirectionalCollection
@@ -63,32 +78,26 @@ where First: Swift::BidirectionalCollection, Second: Swift::BidirectionalCollect
     }
 }
 
-extension Collection.Product: Swift::RandomAccessCollection
-where First: Swift::RandomAccessCollection, Second: Swift::RandomAccessCollection {
+extension Collection.Product: Collection.Positioned {
     @inlinable
-    public func index(_ i: Index, offsetBy distance: Int) -> Index {
-        let target = offset(of: i) + distance
-        precondition(target >= .zero && target <= count)
-        guard target < count else { return endIndex }
-        let split = target.quotientAndRemainder(dividingBy: second.count)
+    func position(of i: Index) -> Int {
+        guard i.first < first.endIndex else { return count }
+        return first.distance(from: first.startIndex, to: i.first) * second.count
+            + second.distance(from: second.startIndex, to: i.second)
+    }
+
+    @inlinable
+    func index(at position: Int) -> Index {
+        let split = position.quotientAndRemainder(dividingBy: second.count)
         return Index(
             first: first.index(first.startIndex, offsetBy: split.quotient),
             second: second.index(second.startIndex, offsetBy: split.remainder)
         )
     }
-
-    @inlinable
-    public func distance(from start: Index, to end: Index) -> Int {
-        offset(of: end) - offset(of: start)
-    }
-
-    @inlinable
-    func offset(of i: Index) -> Int {
-        guard i.first < first.endIndex else { return count }
-        return first.distance(from: first.startIndex, to: i.first) * second.count
-            + second.distance(from: second.startIndex, to: i.second)
-    }
 }
+
+extension Collection.Product: Swift::RandomAccessCollection
+where First: Swift::RandomAccessCollection, Second: Swift::RandomAccessCollection {}
 
 extension Collection.Product: Swift::Sendable
 where First: Swift::Sendable, Second: Swift::Sendable {}
