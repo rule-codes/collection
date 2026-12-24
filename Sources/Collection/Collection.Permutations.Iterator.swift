@@ -4,6 +4,9 @@ extension Collection.Permutations {
         let view: Collection.Permutations<Base>
 
         @usableFromInline
+        var length: Int
+
+        @usableFromInline
         var positions: [Int]
 
         @usableFromInline
@@ -12,17 +15,13 @@ extension Collection.Permutations {
         @usableFromInline
         var started: Bool
 
-        @usableFromInline
-        var finished: Bool
-
         @inlinable
         init(_ view: Collection.Permutations<Base>) {
             self.view = view
-            let possible = view.length <= view.indices.count
+            self.length = view.lengths.lowerBound
             self.positions = []
-            self.used = possible ? [Bool](repeating: false, count: view.indices.count) : []
+            self.used = view.lengths.isEmpty ? [] : [Bool](repeating: false, count: view.indices.count)
             self.started = false
-            self.finished = !possible
         }
     }
 }
@@ -30,13 +29,13 @@ extension Collection.Permutations {
 extension Collection.Permutations.Iterator: Swift::IteratorProtocol {
     @inlinable
     public mutating func next() -> [Base.Element]? {
-        guard !finished else { return nil }
-        if started {
-            guard advance() else {
-                finished = true
-                return nil
-            }
-        } else {
+        guard length < view.lengths.upperBound else { return nil }
+        if started, !advance() {
+            length += 1
+            started = false
+            guard length < view.lengths.upperBound else { return nil }
+        }
+        if !started {
             started = true
             fill()
         }
@@ -54,7 +53,7 @@ extension Collection.Permutations.Iterator: Swift::IteratorProtocol {
 
     @inlinable
     mutating func fill() {
-        while positions.count < view.length, let position = candidate(from: .zero) {
+        while positions.count < length, let position = candidate(from: .zero) {
             positions.append(position)
             used[position] = true
         }

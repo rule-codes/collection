@@ -15,8 +15,8 @@ extension Collection {
 
         @inlinable
         public init?(base: Base, count: Cardinal) {
-            guard count > .zero, let shares = Int(exactly: count) else { return nil }
-            let split = base.count.quotientAndRemainder(dividingBy: shares)
+            guard let shares = Int(exactly: count), shares > .zero || base.isEmpty else { return nil }
+            let split = base.count.quotientAndRemainder(dividingBy: Swift::max(shares, 1))
             self.base = base
             self.count = shares
             self.size = split.quotient

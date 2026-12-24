@@ -75,4 +75,35 @@ extension `Collection.Permutations Tests` {
 
         #expect(view.total == 101)
     }
+
+    @Test(arguments: [[Int](), [1], [1, 1, 1], [1, 2, 1, 2]], 0...3)
+    func `a range of lengths lists each length in turn`(_ base: [Int], _ lower: Int) {
+        for upper in lower...6 {
+            let range = Cardinal(UInt(lower))...Cardinal(UInt(upper))
+            let open = range.lowerBound..<range.upperBound
+            let every = (lower...upper).map {
+                Array(Collection.Permutations(base: base, length: Cardinal(UInt($0))))
+            }
+            let distinct = (lower...upper).map {
+                Array(Collection.Permutations(distinct: base, length: Cardinal(UInt($0))))
+            }
+            let expected = [
+                (Collection.Permutations(base: base, lengths: range), every.flatMap(\.self)),
+                (Collection.Permutations(base: base, lengths: open), every.dropLast().flatMap(\.self)),
+                (Collection.Permutations(distinct: base, lengths: range), distinct.flatMap(\.self)),
+                (Collection.Permutations(distinct: base, lengths: open), distinct.dropLast().flatMap(\.self)),
+            ]
+
+            for (view, results) in expected {
+                #expect(Array(view) == results)
+                #expect(view.total == Cardinal(UInt(results.count)))
+            }
+        }
+    }
+
+    @Test
+    func `a total over lengths that does not fit is absent`() {
+        #expect(Collection.Permutations(base: 0..<30, lengths: 0...30).total == nil)
+        #expect(Collection.Permutations(base: 0..<3, lengths: 0...Cardinal(UInt.max)).total == 16)
+    }
 }

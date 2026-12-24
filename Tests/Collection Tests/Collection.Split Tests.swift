@@ -33,4 +33,35 @@ extension `Collection.Split Tests` {
             _ = view[view.endIndex]
         }
     }
+
+    @Test(
+        arguments: ["", ",", ",,", "a", "ab", "a,b", ",a", "a,", "ab,,c", ",ab,c,,", ",,a,,b,,c,,"],
+        [Sequence.Omission.nothing, .empty]
+    )
+    func `a limit and an omission give the pieces split eagerly`(_ text: String, _ omission: Sequence.Omission) {
+        let omits = omission == .empty
+        for limit in 0...8 {
+            let expected = text.split(separator: ",", maxSplits: limit, omittingEmptySubsequences: omits)
+                .map { Array($0) }
+            let number = Cardinal(UInt(limit))
+            let linear = Collection.Split(base: text, separator: ",", limit: number, omitting: omission)
+            let forward = Collection.Split(base: AnyCollection(text), limit: number, omitting: omission) {
+                $0 == ","
+            }
+
+            #expect(Collection.Laws.traversal(linear, expected) { Array($0) == $1 })
+            #expect(forward.map { Array($0) } == expected)
+        }
+        let expected = text.split(separator: ",", omittingEmptySubsequences: omits).map { Array($0) }
+        let view = Collection.Split(base: text, separator: ",", omitting: omission)
+
+        #expect(Collection.Laws.traversal(view, expected) { Array($0) == $1 })
+    }
+
+    @Test
+    func `each index is a key`() {
+        let view = Collection.Split(base: ",a,,b", separator: ",")
+
+        #expect(Set(Array(view.indices) + view.indices + [view.endIndex]).count == 5)
+    }
 }

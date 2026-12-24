@@ -1,29 +1,32 @@
 extension Collection {
-    public struct Product<First: Swift::Collection, Second: Swift::Collection> {
+    public struct Product<First: Swift::Sequence, Second: Swift::Collection> {
         @usableFromInline
         let first: First
 
         @usableFromInline
         let second: Second
 
-        public let count: Int
-
         @inlinable
-        public init?(_ first: First, _ second: Second) {
-            let product = first.count.multipliedReportingOverflow(by: second.count)
-            guard !product.overflow else { return nil }
+        public init(_ first: First, _ second: Second) {
             self.first = first
             self.second = second
-            self.count = product.partialValue
         }
     }
 }
 
 extension Collection.Product: Swift::Sequence {
     public typealias Element = (First.Element, Second.Element)
+
+    @inlinable
+    public func makeIterator() -> Iterator {
+        Iterator(first: first.makeIterator(), second: second)
+    }
 }
 
-extension Collection.Product: Swift::Collection {
+extension Collection.Product: Swift::Collection where First: Swift::Collection {
+    @inlinable
+    public var count: Int { first.count * second.count }
+
     @inlinable
     public var startIndex: Index {
         first.isEmpty || second.isEmpty
@@ -53,17 +56,58 @@ extension Collection.Product: Swift::Collection {
 
     @inlinable
     public func index(_ i: Index, offsetBy distance: Int) -> Index {
-        moved(i, by: distance)
+        guard let target = target(of: i, by: distance) else { preconditionFailure() }
+        return target
     }
 
     @inlinable
     public func index(_ i: Index, offsetBy distance: Int, limitedBy limit: Index) -> Index? {
-        moved(i, by: distance, until: limit)
+        guard distance < .zero ? limit <= i : limit >= i else {
+            return index(i, offsetBy: distance)
+        }
+        return target(of: i, by: distance).flatMap { target in
+            (distance < .zero ? target >= limit : target <= limit) ? target : nil
+        }
     }
 
     @inlinable
     public func distance(from start: Index, to end: Index) -> Int {
-        steps(from: start, to: end)
+        let width = second.count
+        let rows = first.distance(from: start.first, to: end.first)
+        let columns = column(of: end) - column(of: start)
+        if rows > .zero, columns < .zero { return (rows - 1) * width + (width + columns) }
+        if rows < .zero, columns > .zero { return (rows + 1) * width + (columns - width) }
+        return rows * width + columns
+    }
+}
+
+extension Collection.Product where First: Swift::Collection {
+    @inlinable
+    func column(of i: Index) -> Int {
+        second.distance(from: second.startIndex, to: i.second)
+    }
+
+    @inlinable
+    func target(of i: Index, by distance: Int) -> Index? {
+        guard distance != .zero else { return i }
+        let width = second.count
+        guard width > .zero else { return nil }
+        let split = distance.quotientAndRemainder(dividingBy: width)
+        var rows = split.quotient
+        var column = column(of: i)
+        if split.remainder >= width - column {
+            rows += 1
+            column -= width
+        } else if column + Swift::min(split.remainder, .zero) < .zero {
+            rows -= 1
+            column += width
+        }
+        column += split.remainder
+        let bound = rows < .zero ? first.startIndex : first.endIndex
+        guard let row = first.index(i.first, offsetBy: rows, limitedBy: bound),
+            row < first.endIndex || column == .zero
+        else { return nil }
+        return Index(first: row, second: second.index(second.startIndex, offsetBy: column))
     }
 }
 
@@ -75,24 +119,6 @@ where First: Swift::BidirectionalCollection, Second: Swift::BidirectionalCollect
         return i.second > second.startIndex
             ? Index(first: i.first, second: second.index(before: i.second))
             : Index(first: first.index(before: i.first), second: second.index(before: second.endIndex))
-    }
-}
-
-extension Collection.Product: Collection.Positioned {
-    @inlinable
-    func position(of i: Index) -> Int {
-        guard i.first < first.endIndex else { return count }
-        return first.distance(from: first.startIndex, to: i.first) * second.count
-            + second.distance(from: second.startIndex, to: i.second)
-    }
-
-    @inlinable
-    func index(at position: Int) -> Index {
-        let split = position.quotientAndRemainder(dividingBy: second.count)
-        return Index(
-            first: first.index(first.startIndex, offsetBy: split.quotient),
-            second: second.index(second.startIndex, offsetBy: split.remainder)
-        )
     }
 }
 

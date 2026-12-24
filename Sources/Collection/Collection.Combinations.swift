@@ -12,12 +12,10 @@ extension Collection {
         let sizes: Swift::Range<Int>
 
         @inlinable
-        init(base: Base, lower: Int, upper: Int) {
+        init(base: Base, indices: [Base.Index], sizes: Swift::Range<Int>) {
             self.base = base
-            self.indices = Swift::Array(base.indices)
-            let limit = indices.count + 1
-            let bounded = Swift::min(upper, limit)
-            self.sizes = Swift::min(lower, bounded)..<bounded
+            self.indices = indices
+            self.sizes = sizes
         }
     }
 }
@@ -30,34 +28,29 @@ extension Collection.Combinations {
 
     @inlinable
     public init(base: Base, sizes: Swift::ClosedRange<Cardinal>) {
-        let highest = Int(clamping: sizes.upperBound)
+        let indices = Swift::Array(base.indices)
         self.init(
             base: base,
-            lower: Int(clamping: sizes.lowerBound),
-            upper: highest == .max ? highest : highest + 1
+            indices: indices,
+            sizes: Collection.Counting.bounded(sizes, by: indices.count)
         )
     }
 
     @inlinable
     public init(base: Base, sizes: Swift::Range<Cardinal>) {
+        let indices = Swift::Array(base.indices)
         self.init(
             base: base,
-            lower: Int(clamping: sizes.lowerBound),
-            upper: Int(clamping: sizes.upperBound)
+            indices: indices,
+            sizes: Collection.Counting.bounded(sizes, by: indices.count)
         )
     }
 
     @inlinable
     public var total: Cardinal? {
-        var sum: UInt = .zero
-        for size in sizes {
-            guard let choices = Collection.Counting.choices(of: size, from: indices.count)
-            else { return nil }
-            let next = sum.addingReportingOverflow(choices)
-            guard !next.overflow else { return nil }
-            sum = next.partialValue
+        Collection.Counting.total(of: sizes) {
+            Collection.Counting.choices(of: $0, from: indices.count)
         }
-        return Cardinal(sum)
     }
 }
 

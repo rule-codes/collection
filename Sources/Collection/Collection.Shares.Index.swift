@@ -26,4 +26,11 @@ extension Collection.Shares.Index: Swift::Comparable {
     }
 }
 
+extension Collection.Shares.Index: Swift::Hashable {
+    @inlinable
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(position)
+    }
+}
+
 extension Collection.Shares.Index: Swift::Sendable where Base.Index: Swift::Sendable {}

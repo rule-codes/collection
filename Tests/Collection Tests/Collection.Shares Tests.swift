@@ -41,7 +41,7 @@ extension `Collection.Shares Tests` {
     }
 
     @Test
-    func `a count of zero or past the largest integer gives no view`() {
+    func `a count of zero of a base with elements, or past the largest integer, gives no view`() {
         #expect(Collection.Shares(base: [1, 2], count: .zero) == nil)
         #expect(Collection.Shares(base: [1, 2], count: Cardinal(UInt.max)) == nil)
     }
@@ -60,5 +60,19 @@ extension `Collection.Shares Tests` {
             guard let view = Collection.Shares(base: [1], count: 1) else { return }
             _ = view[view.endIndex]
         }
+    }
+
+    @Test
+    func `an empty base is cut into zero shares`() throws {
+        let view = try #require(Collection.Shares(base: [Int](), count: .zero))
+
+        #expect(Collection.Laws.traversal(view, [[Int]]()) { Array($0) == $1 })
+    }
+
+    @Test
+    func `each index is a key, also of empty shares`() throws {
+        let view = try #require(Collection.Shares(base: [1, 2], count: 4))
+
+        #expect(Set(Array(view.indices) + view.indices).count == 4)
     }
 }

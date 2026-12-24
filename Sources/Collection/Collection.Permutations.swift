@@ -9,16 +9,16 @@ extension Collection {
         let indices: [Base.Index]
 
         @usableFromInline
-        let length: Int
+        let lengths: Swift::Range<Int>
 
         @usableFromInline
         let twins: [Int?]?
 
         @inlinable
-        init(base: Base, indices: [Base.Index], length: Int, twins: [Int?]?) {
+        init(base: Base, indices: [Base.Index], lengths: Swift::Range<Int>, twins: [Int?]?) {
             self.base = base
             self.indices = indices
-            self.length = length
+            self.lengths = lengths
             self.twins = twins
         }
     }
@@ -28,25 +28,42 @@ extension Collection.Permutations {
     @inlinable
     public init(base: Base) {
         let indices = Swift::Array(base.indices)
-        self.init(base: base, indices: indices, length: indices.count, twins: nil)
+        self.init(base: base, indices: indices, lengths: indices.count..<indices.count + 1, twins: nil)
     }
 
     @inlinable
     public init(base: Base, length: Cardinal) {
+        self.init(base: base, lengths: length...length)
+    }
+
+    @inlinable
+    public init(base: Base, lengths: Swift::ClosedRange<Cardinal>) {
+        let indices = Swift::Array(base.indices)
         self.init(
             base: base,
-            indices: Swift::Array(base.indices),
-            length: Int(clamping: length),
+            indices: indices,
+            lengths: Collection.Counting.bounded(lengths, by: indices.count),
+            twins: nil
+        )
+    }
+
+    @inlinable
+    public init(base: Base, lengths: Swift::Range<Cardinal>) {
+        let indices = Swift::Array(base.indices)
+        self.init(
+            base: base,
+            indices: indices,
+            lengths: Collection.Counting.bounded(lengths, by: indices.count),
             twins: nil
         )
     }
 
     @inlinable
     public var total: Cardinal? {
-        guard length <= indices.count else { return .zero }
         guard let twins else {
-            return Collection.Counting.arrangements(of: length, from: indices.count)
-                .map { Cardinal($0) }
+            return Collection.Counting.total(of: lengths) {
+                Collection.Counting.arrangements(of: $0, from: indices.count)
+            }
         }
         var roots: [Int] = []
         roots.reserveCapacity(twins.count)
@@ -56,31 +73,41 @@ extension Collection.Permutations {
             roots.append(root)
             groups[root] += 1
         }
-        return Collection.Counting.arrangements(of: length, groups: groups.filter { $0 > .zero })
-            .map { Cardinal($0) }
+        let sizes = groups.filter { $0 > .zero }
+        return Collection.Counting.total(of: lengths) {
+            Collection.Counting.arrangements(of: $0, groups: sizes)
+        }
     }
 }
 
 extension Collection.Permutations where Base.Element: Swift::Equatable {
     @inlinable
     public init(distinct base: Base) {
-        let indices = Swift::Array(base.indices)
-        self.init(
-            base: base,
-            indices: indices,
-            length: indices.count,
-            twins: Self.twins(in: base, at: indices)
-        )
+        self.init(distinct: Collection.Permutations(base: base))
     }
 
     @inlinable
     public init(distinct base: Base, length: Cardinal) {
-        let indices = Swift::Array(base.indices)
+        self.init(distinct: base, lengths: length...length)
+    }
+
+    @inlinable
+    public init(distinct base: Base, lengths: Swift::ClosedRange<Cardinal>) {
+        self.init(distinct: Collection.Permutations(base: base, lengths: lengths))
+    }
+
+    @inlinable
+    public init(distinct base: Base, lengths: Swift::Range<Cardinal>) {
+        self.init(distinct: Collection.Permutations(base: base, lengths: lengths))
+    }
+
+    @inlinable
+    init(distinct view: Self) {
         self.init(
-            base: base,
-            indices: indices,
-            length: Int(clamping: length),
-            twins: Self.twins(in: base, at: indices)
+            base: view.base,
+            indices: view.indices,
+            lengths: view.lengths,
+            twins: Self.twins(in: view.base, at: view.indices)
         )
     }
 

@@ -1,4 +1,4 @@
-extension Collection.Product {
+extension Collection.Product where First: Swift::Collection {
     public struct Index {
         @usableFromInline
         let first: First.Index
@@ -14,7 +14,7 @@ extension Collection.Product {
     }
 }
 
-extension Collection.Product.Index: Swift::Comparable {
+extension Collection.Product.Index: Swift::Comparable where First: Swift::Collection {
     @inlinable
     public static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.first == rhs.first && lhs.second == rhs.second
@@ -26,5 +26,14 @@ extension Collection.Product.Index: Swift::Comparable {
     }
 }
 
+extension Collection.Product.Index: Swift::Hashable
+where First: Swift::Collection, First.Index: Swift::Hashable, Second.Index: Swift::Hashable {
+    @inlinable
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(first)
+        hasher.combine(second)
+    }
+}
+
 extension Collection.Product.Index: Swift::Sendable
-where First.Index: Swift::Sendable, Second.Index: Swift::Sendable {}
+where First: Swift::Collection, First.Index: Swift::Sendable, Second.Index: Swift::Sendable {}

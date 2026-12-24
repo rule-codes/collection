@@ -29,4 +29,11 @@ extension Collection.Place: Swift::Comparable {
     }
 }
 
+extension Collection.Place: Swift::Hashable where Bound: Swift::Hashable {
+    @inlinable
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(range)
+    }
+}
+
 extension Collection.Place: Swift::Sendable where Bound: Swift::Sendable {}

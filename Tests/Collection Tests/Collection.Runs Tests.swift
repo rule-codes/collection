@@ -39,4 +39,11 @@ extension `Collection.Runs Tests` {
             _ = view[view.endIndex]
         }
     }
+
+    @Test
+    func `each index is a key`() {
+        let view = Collection.Runs(base: [1, 3, 2, 1], where: <)
+
+        #expect(Set(Array(view.indices) + view.indices + [view.endIndex]).count == 4)
+    }
 }

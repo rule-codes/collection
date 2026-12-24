@@ -1,9 +1,35 @@
+public import Cardinal
+
 extension Collection {
     @usableFromInline
     enum Counting {}
 }
 
 extension Collection.Counting {
+    @usableFromInline
+    static func bounded(_ sizes: Swift::Range<Cardinal>, by available: Int) -> Swift::Range<Int> {
+        let upper = Swift::min(Int(clamping: sizes.upperBound), available + 1)
+        return Swift::min(Int(clamping: sizes.lowerBound), upper)..<upper
+    }
+
+    @usableFromInline
+    static func bounded(_ sizes: Swift::ClosedRange<Cardinal>, by available: Int) -> Swift::Range<Int> {
+        let upper = Swift::min(Int(clamping: sizes.upperBound), available) + 1
+        return Swift::min(Int(clamping: sizes.lowerBound), upper)..<upper
+    }
+
+    @inlinable
+    static func total(of sizes: Swift::Range<Int>, counted count: (Int) -> UInt?) -> Cardinal? {
+        var sum: UInt = .zero
+        for size in sizes {
+            guard let results = count(size) else { return nil }
+            let next = sum.addingReportingOverflow(results)
+            guard !next.overflow else { return nil }
+            sum = next.partialValue
+        }
+        return Cardinal(sum)
+    }
+
     @usableFromInline
     static func choices(of chosen: Int, from available: Int) -> UInt? {
         guard chosen <= available else { return .zero }
