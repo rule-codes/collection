@@ -111,7 +111,7 @@ extension Collection.Permutations where Base.Element: Swift::Equatable {
         )
     }
 
-    @usableFromInline
+    @inlinable
     static func twins(in base: Base, at indices: [Base.Index]) -> [Int?] {
         indices.indices.map { position in
             indices[..<position].indices.last { base[indices[$0]] == base[indices[position]] }
