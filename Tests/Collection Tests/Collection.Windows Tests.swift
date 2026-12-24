@@ -49,3 +49,17 @@ extension `Collection.Windows Tests` {
         }
     }
 }
+
+extension `Collection.Windows Tests` {
+    @Test
+    func `a place is made from its range and gives it back`() throws {
+        let windows = try #require(Collection.Windows(base: [1, 2, 3], size: 2))
+        let place = Collection.Place(1..<3)
+
+        #expect(windows[place] == [2, 3])
+        #expect(windows.index(after: windows.startIndex) == place)
+        #expect(windows.startIndex.range == 0..<2)
+        #expect(windows.endIndex == Collection.Place(nil))
+        #expect(windows.endIndex.range == nil)
+    }
+}

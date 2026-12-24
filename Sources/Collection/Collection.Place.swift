@@ -1,10 +1,9 @@
 extension Collection {
     public struct Place<Bound: Swift::Comparable> {
-        @usableFromInline
-        let range: Swift::Range<Bound>?
+        public let range: Swift::Range<Bound>?
 
         @inlinable
-        init(_ range: Swift::Range<Bound>?) {
+        public init(_ range: Swift::Range<Bound>?) {
             self.range = range
         }
     }

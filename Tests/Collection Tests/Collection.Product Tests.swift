@@ -144,3 +144,20 @@ extension `Collection.Product Tests` {
         }
     }
 }
+
+extension `Collection.Product Tests` {
+    @Test
+    func `an index is made from the indices of both factors`() {
+        let letters = "ab"
+        let product = Collection.Product([1, 2], letters)
+        let index = Collection.Product<[Int], String>.Index(
+            first: 1,
+            second: letters.index(after: letters.startIndex)
+        )
+
+        #expect(product[index] == (2, "b"))
+        #expect(product.index(after: index) == product.endIndex)
+        #expect(product.endIndex.first == 2)
+        #expect(product.endIndex.second == letters.startIndex)
+    }
+}

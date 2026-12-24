@@ -1,13 +1,11 @@
 extension Collection.Product where First: Swift::Collection {
     public struct Index {
-        @usableFromInline
-        let first: First.Index
+        public let first: First.Index
 
-        @usableFromInline
-        let second: Second.Index
+        public let second: Second.Index
 
         @inlinable
-        init(first: First.Index, second: Second.Index) {
+        public init(first: First.Index, second: Second.Index) {
             self.first = first
             self.second = second
         }
