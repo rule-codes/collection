@@ -47,26 +47,66 @@
         }
 
         @Test
-        func `Property Inout extrema by hand`() {
-            Self.record("Property::Property.Inout.index()", expected: 0) {
-                var window = Self.window
-                Benchmark.consume(window.max.index())
-                Benchmark.consume(window.min.index())
-            }
-            Self.record("Property::Property.Inout.index(by: Order::Order.Comparator<Base.Element>)", expected: 0) {
+        func `Property Inout max by hand`() {
+            Self.record(
+                "Property::Property.Inout.index(by: Order::Order.Comparator<Base.Element>) where Base.Index: Escapable, Base: Collection.`Protocol`, Tag == Collection.Max",
+                expected: 0
+            ) {
                 var window = Self.window
                 Benchmark.consume(window.max.index(by: .descending))
-                Benchmark.consume(window.min.index(by: .descending))
             }
-            Self.record("Property::Property.Inout.callAsFunction()", expected: 0) {
+            Self.record(
+                "Property::Property.Inout.index() where Base.Element: Comparable & SendableMetatype, Base.Index: Escapable, Base: Collection.`Protocol`, Tag == Collection.Max",
+                expected: 0
+            ) {
                 var window = Self.window
-                Benchmark.consume(window.max())
-                Benchmark.consume(window.min())
+                Benchmark.consume(window.max.index())
             }
-            Self.record("Property::Property.Inout.callAsFunction(by: Order::Order.Comparator<Base.Element>)", expected: 0) {
+            Self.record(
+                "Property::Property.Inout.callAsFunction(by: Order::Order.Comparator<Base.Element>) where Base.Element: Copyable, Base.Index: Escapable, Base: Collection.`Protocol`, Tag == Collection.Max",
+                expected: 0
+            ) {
                 var window = Self.window
                 Benchmark.consume(window.max(by: .descending))
+            }
+            Self.record(
+                "Property::Property.Inout.callAsFunction() where Base.Element: Copyable & Comparable & SendableMetatype, Base.Index: Escapable, Base: Collection.`Protocol`, Tag == Collection.Max",
+                expected: 0
+            ) {
+                var window = Self.window
+                Benchmark.consume(window.max())
+            }
+        }
+
+        @Test
+        func `Property Inout min by hand`() {
+            Self.record(
+                "Property::Property.Inout.index(by: Order::Order.Comparator<Base.Element>) where Base.Index: Escapable, Base: Collection.`Protocol`, Tag == Collection.Min",
+                expected: 0
+            ) {
+                var window = Self.window
+                Benchmark.consume(window.min.index(by: .descending))
+            }
+            Self.record(
+                "Property::Property.Inout.index() where Base.Element: Comparable & SendableMetatype, Base.Index: Escapable, Base: Collection.`Protocol`, Tag == Collection.Min",
+                expected: 0
+            ) {
+                var window = Self.window
+                Benchmark.consume(window.min.index())
+            }
+            Self.record(
+                "Property::Property.Inout.callAsFunction(by: Order::Order.Comparator<Base.Element>) where Base.Element: Copyable, Base.Index: Escapable, Base: Collection.`Protocol`, Tag == Collection.Min",
+                expected: 0
+            ) {
+                var window = Self.window
                 Benchmark.consume(window.min(by: .descending))
+            }
+            Self.record(
+                "Property::Property.Inout.callAsFunction() where Base.Element: Copyable & Comparable & SendableMetatype, Base.Index: Escapable, Base: Collection.`Protocol`, Tag == Collection.Min",
+                expected: 0
+            ) {
+                var window = Self.window
+                Benchmark.consume(window.min())
             }
         }
 

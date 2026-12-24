@@ -6,15 +6,15 @@ extension Collection {
         let base: Base
 
         @usableFromInline
-        let indices: [Base.Index]
+        let available: Int
 
         @usableFromInline
         let sizes: Swift::Range<Int>
 
         @inlinable
-        init(base: Base, indices: [Base.Index], sizes: Swift::Range<Int>) {
+        init(base: Base, available: Int, sizes: Swift::Range<Int>) {
             self.base = base
-            self.indices = indices
+            self.available = available
             self.sizes = sizes
         }
     }
@@ -28,28 +28,28 @@ extension Collection.Combinations {
 
     @inlinable
     public init(base: Base, sizes: Swift::ClosedRange<Cardinal>) {
-        let indices = Swift::Array(base.indices)
+        let available = base.count
         self.init(
             base: base,
-            indices: indices,
-            sizes: Collection.Counting.bounded(sizes, by: indices.count)
+            available: available,
+            sizes: Collection.Counting.bounded(sizes, by: available)
         )
     }
 
     @inlinable
     public init(base: Base, sizes: Swift::Range<Cardinal>) {
-        let indices = Swift::Array(base.indices)
+        let available = base.count
         self.init(
             base: base,
-            indices: indices,
-            sizes: Collection.Counting.bounded(sizes, by: indices.count)
+            available: available,
+            sizes: Collection.Counting.bounded(sizes, by: available)
         )
     }
 
     @inlinable
     public var total: Cardinal? {
         Collection.Counting.total(of: sizes) {
-            Collection.Counting.choices(of: $0, from: indices.count)
+            Collection.Counting.choices(of: $0, from: available)
         }
     }
 }
@@ -61,5 +61,4 @@ extension Collection.Combinations: Swift::Sequence {
     }
 }
 
-extension Collection.Combinations: Swift::Sendable
-where Base: Swift::Sendable, Base.Index: Swift::Sendable {}
+extension Collection.Combinations: Swift::Sendable where Base: Swift::Sendable {}

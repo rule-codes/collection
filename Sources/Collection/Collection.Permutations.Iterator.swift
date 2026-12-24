@@ -15,13 +15,17 @@ extension Collection.Permutations {
         @usableFromInline
         var started: Bool
 
+        @usableFromInline
+        var indices: [Base.Index]?
+
         @inlinable
         init(_ view: Collection.Permutations<Base>) {
             self.view = view
             self.length = view.lengths.lowerBound
             self.positions = []
-            self.used = view.lengths.isEmpty ? [] : [Bool](repeating: false, count: view.indices.count)
+            self.used = []
             self.started = false
+            self.indices = nil
         }
     }
 }
@@ -37,9 +41,12 @@ extension Collection.Permutations.Iterator: Swift::IteratorProtocol {
         }
         if !started {
             started = true
+            if used.isEmpty { used = [Bool](repeating: false, count: view.available) }
             fill()
         }
-        return positions.map { view.base[view.indices[$0]] }
+        let indices = indices ?? Swift::Array(view.base.indices)
+        self.indices = indices
+        return positions.map { view.base[indices[$0]] }
     }
 
     @inlinable

@@ -6,7 +6,7 @@ extension Collection {
         let base: Base
 
         @usableFromInline
-        let indices: [Base.Index]
+        let available: Int
 
         @usableFromInline
         let lengths: Swift::Range<Int>
@@ -15,9 +15,9 @@ extension Collection {
         let twins: [Int?]?
 
         @inlinable
-        init(base: Base, indices: [Base.Index], lengths: Swift::Range<Int>, twins: [Int?]?) {
+        init(base: Base, available: Int, lengths: Swift::Range<Int>, twins: [Int?]?) {
             self.base = base
-            self.indices = indices
+            self.available = available
             self.lengths = lengths
             self.twins = twins
         }
@@ -27,8 +27,8 @@ extension Collection {
 extension Collection.Permutations {
     @inlinable
     public init(base: Base) {
-        let indices = Swift::Array(base.indices)
-        self.init(base: base, indices: indices, lengths: indices.count..<indices.count + 1, twins: nil)
+        let available = base.count
+        self.init(base: base, available: available, lengths: available..<available + 1, twins: nil)
     }
 
     @inlinable
@@ -38,22 +38,22 @@ extension Collection.Permutations {
 
     @inlinable
     public init(base: Base, lengths: Swift::ClosedRange<Cardinal>) {
-        let indices = Swift::Array(base.indices)
+        let available = base.count
         self.init(
             base: base,
-            indices: indices,
-            lengths: Collection.Counting.bounded(lengths, by: indices.count),
+            available: available,
+            lengths: Collection.Counting.bounded(lengths, by: available),
             twins: nil
         )
     }
 
     @inlinable
     public init(base: Base, lengths: Swift::Range<Cardinal>) {
-        let indices = Swift::Array(base.indices)
+        let available = base.count
         self.init(
             base: base,
-            indices: indices,
-            lengths: Collection.Counting.bounded(lengths, by: indices.count),
+            available: available,
+            lengths: Collection.Counting.bounded(lengths, by: available),
             twins: nil
         )
     }
@@ -62,7 +62,7 @@ extension Collection.Permutations {
     public var total: Cardinal? {
         guard let twins else {
             return Collection.Counting.total(of: lengths) {
-                Collection.Counting.arrangements(of: $0, from: indices.count)
+                Collection.Counting.arrangements(of: $0, from: available)
             }
         }
         var roots: [Int] = []
@@ -105,17 +105,24 @@ extension Collection.Permutations where Base.Element: Swift::Equatable {
     init(distinct view: Self) {
         self.init(
             base: view.base,
-            indices: view.indices,
+            available: view.available,
             lengths: view.lengths,
-            twins: Self.twins(in: view.base, at: view.indices)
+            twins: Self.twins(in: view.base)
         )
     }
 
     @inlinable
-    static func twins(in base: Base, at indices: [Base.Index]) -> [Int?] {
-        indices.indices.map { position in
-            indices[..<position].indices.last { base[indices[$0]] == base[indices[position]] }
+    static func twins(in base: Base) -> [Int?] {
+        var twins: [Int?] = []
+        twins.reserveCapacity(base.count)
+        for (position, element) in base.enumerated() {
+            var twin: Int?
+            for (earlier, other) in base.prefix(position).enumerated() where other == element {
+                twin = earlier
+            }
+            twins.append(twin)
         }
+        return twins
     }
 }
 
@@ -126,5 +133,4 @@ extension Collection.Permutations: Swift::Sequence {
     }
 }
 
-extension Collection.Permutations: Swift::Sendable
-where Base: Swift::Sendable, Base.Index: Swift::Sendable {}
+extension Collection.Permutations: Swift::Sendable where Base: Swift::Sendable {}

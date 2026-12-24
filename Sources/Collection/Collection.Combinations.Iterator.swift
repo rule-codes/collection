@@ -9,11 +9,15 @@ extension Collection.Combinations {
         @usableFromInline
         var positions: [Int]?
 
+        @usableFromInline
+        var indices: [Base.Index]?
+
         @inlinable
         init(_ view: Collection.Combinations<Base>) {
             self.view = view
             self.size = view.sizes.lowerBound
             self.positions = nil
+            self.indices = nil
         }
     }
 }
@@ -27,13 +31,15 @@ extension Collection.Combinations.Iterator: Swift::IteratorProtocol {
             guard size < view.sizes.upperBound else { return nil }
             positions = Swift::Array(0..<size)
         }
-        return positions?.map { view.base[view.indices[$0]] }
+        let indices = indices ?? Swift::Array(view.base.indices)
+        self.indices = indices
+        return positions?.map { view.base[indices[$0]] }
     }
 
     @inlinable
     mutating func advance() -> Bool {
         guard var current = positions else { return false }
-        let spare = view.indices.count - current.count
+        let spare = view.available - current.count
         guard let slot = current.indices.last(where: { current[$0] < spare + $0 }) else {
             return false
         }
