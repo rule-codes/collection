@@ -140,7 +140,7 @@ extension `Collection.Product Tests` {
     @Test
     func `a count that does not fit stops`() async {
         await #expect(processExitsWith: .failure) {
-            _ = Collection.Product(0..<Int.max, 0..<2).count
+            print(Collection.Product(0..<Int.max, 0..<2).count)
         }
     }
 }
