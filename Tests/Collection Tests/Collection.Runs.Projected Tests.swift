@@ -29,3 +29,26 @@ extension `Collection.Runs.Projected Tests` {
         #expect(view.flatMap(\.run) == base)
     }
 }
+
+extension `Collection.Runs.Projected Tests` {
+    final class Counter {
+        var calls = 0
+    }
+
+    @Test
+    func `each element is projected once, and the one that ends a run once more`() {
+        let counter = Counter()
+        let view = Collection.Runs.Projected(base: [1, 1, 1, 2, 2]) { element in
+            counter.calls += 1
+            return element
+        }
+        #expect(counter.calls == 4)
+
+        _ = view.index(after: view.startIndex)
+        #expect(counter.calls == 6)
+
+        counter.calls = 0
+        _ = view.index(before: view.endIndex)
+        #expect(counter.calls == 3)
+    }
+}
