@@ -34,6 +34,20 @@
         }
 
         @Test
+        func `a further combination and a mapped permutation each make one array`() {
+            var combinations = Collection.Combinations(base: Self.numbers, size: Self.two).makeIterator()
+            var permutations = Collection.Permutations(base: Self.numbers, length: Self.two).makeIterator()
+            _ = combinations.next()
+            _ = permutations.next()
+            Self.record("Collection.Combinations.Iterator.next() after the first", expected: 1) {
+                Benchmark.consume(combinations.next())
+            }
+            Self.record("Collection.Permutations.Iterator.next(mapping:) after the first", expected: 1) {
+                Benchmark.consume(permutations.next { $0 &+ 1 })
+            }
+        }
+
+        @Test
         func `a split on a separator keeps one predicate that closes over it`() {
             let numbers = Self.numbers
             Self.record("Collection.Split.init(base:separator:limit:omitting:)", expected: 1) {

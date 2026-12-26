@@ -19,15 +19,26 @@ extension Collection.Pairs: Swift::Sequence {
 
 extension Collection.Pairs where Base: Swift::Collection {
     @inlinable
-    var windows: Collection.Windows<Base> {
-        guard let windows = Collection.Windows(base: base, size: 2) else { preconditionFailure() }
-        return windows
+    func pair(_ first: Base.Index, _ second: Base.Index) -> Collection.Place<Base.Index> {
+        Collection.Place(second == base.endIndex ? nil : first..<second)
+    }
+
+    @inlinable
+    func pair(after index: Base.Index, by distance: Int, limitedBy limit: Base.Index) -> Collection.Place<Base.Index>? {
+        guard let first = base.index(index, offsetBy: distance, limitedBy: limit), first != base.endIndex else {
+            return nil
+        }
+        return pair(first, base.index(after: first))
     }
 }
 
 extension Collection.Pairs: Swift::Collection where Base: Swift::Collection {
     @inlinable
-    public var startIndex: Collection.Place<Base.Index> { windows.startIndex }
+    public var startIndex: Collection.Place<Base.Index> {
+        let first = base.startIndex
+        guard first != base.endIndex else { return .end }
+        return pair(first, base.index(after: first))
+    }
 
     @inlinable
     public var endIndex: Collection.Place<Base.Index> { .end }
@@ -35,17 +46,22 @@ extension Collection.Pairs: Swift::Collection where Base: Swift::Collection {
     @inlinable
     public subscript(position: Collection.Place<Base.Index>) -> (Base.Element, Base.Element) {
         guard let range = position.range else { preconditionFailure() }
-        return (base[range.lowerBound], base[base.index(after: range.lowerBound)])
+        return (base[range.lowerBound], base[range.upperBound])
     }
 
     @inlinable
     public func index(after i: Collection.Place<Base.Index>) -> Collection.Place<Base.Index> {
-        windows.index(after: i)
+        guard let range = i.range else { preconditionFailure() }
+        return pair(range.upperBound, base.index(after: range.upperBound))
     }
 
     @inlinable
     public func index(_ i: Collection.Place<Base.Index>, offsetBy distance: Int) -> Collection.Place<Base.Index> {
-        windows.index(i, offsetBy: distance)
+        guard distance > .zero, let range = i.range else { return moved(i, by: distance) }
+        guard let moved = pair(after: range.upperBound, by: distance - 1, limitedBy: base.endIndex) else {
+            preconditionFailure()
+        }
+        return moved
     }
 
     @inlinable
@@ -54,19 +70,48 @@ extension Collection.Pairs: Swift::Collection where Base: Swift::Collection {
         offsetBy distance: Int,
         limitedBy limit: Collection.Place<Base.Index>
     ) -> Collection.Place<Base.Index>? {
-        windows.index(i, offsetBy: distance, limitedBy: limit)
+        guard distance > .zero, let range = i.range else { return moved(i, by: distance, until: limit) }
+        guard limit >= i else { return index(i, offsetBy: distance) }
+        guard limit > i else { return nil }
+        return pair(after: range.upperBound, by: distance - 1, limitedBy: limit.range?.lowerBound ?? base.endIndex)
     }
 
     @inlinable
     public func distance(from start: Collection.Place<Base.Index>, to end: Collection.Place<Base.Index>) -> Int {
-        windows.distance(from: start, to: end)
+        steps(from: start, to: end)
+    }
+}
+
+extension Collection.Pairs: Collection.Positioned where Base: Swift::Collection {
+    @inlinable
+    func steps(from start: Collection.Place<Base.Index>, to end: Collection.Place<Base.Index>) -> Int {
+        switch (start.range, end.range) {
+        case (let first?, let last?): base.distance(from: first.lowerBound, to: last.lowerBound)
+        case (let first?, nil): base.distance(from: first.upperBound, to: base.endIndex)
+        case (nil, let last?): -base.distance(from: last.upperBound, to: base.endIndex)
+        case (nil, nil): .zero
+        }
+    }
+
+    @inlinable
+    func position(of i: Collection.Place<Base.Index>) -> Int {
+        i.range.map { base.distance(from: base.startIndex, to: $0.lowerBound) }
+            ?? base.dropFirst().count
+    }
+
+    @inlinable
+    func index(at position: Int) -> Collection.Place<Base.Index> {
+        let first = base.index(base.startIndex, offsetBy: position)
+        return pair(first, base.index(after: first))
     }
 }
 
 extension Collection.Pairs: Swift::BidirectionalCollection where Base: Swift::BidirectionalCollection {
     @inlinable
     public func index(before i: Collection.Place<Base.Index>) -> Collection.Place<Base.Index> {
-        windows.index(before: i)
+        precondition(i > startIndex)
+        let second = i.range?.lowerBound ?? base.index(before: base.endIndex)
+        return Collection.Place(base.index(before: second)..<second)
     }
 }
 

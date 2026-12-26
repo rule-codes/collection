@@ -38,9 +38,10 @@ extension Collection.Combinations.Iterator: Swift::IteratorProtocol {
 
     @inlinable
     mutating func advance() -> Bool {
-        guard var current = positions else { return false }
+        guard var current = positions.take() else { return false }
         let spare = view.available - current.count
         guard let slot = current.indices.last(where: { current[$0] < spare + $0 }) else {
+            positions = current
             return false
         }
         var position = current[slot]

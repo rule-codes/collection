@@ -35,12 +35,24 @@ extension Collection.Strided: Swift::Collection {
 
     @inlinable
     public func index(_ i: Base.Index, offsetBy distance: Int) -> Base.Index {
-        moved(i, by: distance)
+        guard distance > .zero else { return moved(i, by: distance) }
+        let jump = distance.multipliedReportingOverflow(by: step)
+        if !jump.overflow, let target = base.index(i, offsetBy: jump.partialValue, limitedBy: endIndex) {
+            return target
+        }
+        precondition(distance == steps(from: i, to: endIndex))
+        return endIndex
     }
 
     @inlinable
     public func index(_ i: Base.Index, offsetBy distance: Int, limitedBy limit: Base.Index) -> Base.Index? {
-        moved(i, by: distance, until: limit)
+        guard distance > .zero else { return moved(i, by: distance, until: limit) }
+        guard limit >= i else { return index(i, offsetBy: distance) }
+        let jump = distance.multipliedReportingOverflow(by: step)
+        if !jump.overflow, let target = base.index(i, offsetBy: jump.partialValue, limitedBy: limit) {
+            return target
+        }
+        return distance == steps(from: i, to: limit) ? limit : nil
     }
 
     @inlinable
@@ -50,6 +62,12 @@ extension Collection.Strided: Swift::Collection {
 }
 
 extension Collection.Strided: Collection.Positioned {
+    @inlinable
+    func steps(from start: Base.Index, to end: Base.Index) -> Int {
+        let split = base.distance(from: start, to: end).quotientAndRemainder(dividingBy: step)
+        return split.quotient + split.remainder.signum()
+    }
+
     @inlinable
     func position(of i: Base.Index) -> Int {
         let split = base.distance(from: startIndex, to: i).quotientAndRemainder(dividingBy: step)

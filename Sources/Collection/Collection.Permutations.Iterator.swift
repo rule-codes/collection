@@ -33,6 +33,11 @@ extension Collection.Permutations {
 extension Collection.Permutations.Iterator: Swift::IteratorProtocol {
     @inlinable
     public mutating func next() -> [Base.Element]? {
+        next { $0 }
+    }
+
+    @inlinable
+    public mutating func next<Result>(mapping transform: (Base.Element) -> Result) -> [Result]? {
         guard length < view.lengths.upperBound else { return nil }
         if started, !advance() {
             length += 1
@@ -46,7 +51,7 @@ extension Collection.Permutations.Iterator: Swift::IteratorProtocol {
         }
         let indices = indices ?? Swift::Array(view.base.indices)
         self.indices = indices
-        return positions.map { view.base[indices[$0]] }
+        return positions.map { transform(view.base[indices[$0]]) }
     }
 
     @inlinable

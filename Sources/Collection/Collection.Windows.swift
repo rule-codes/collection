@@ -42,7 +42,12 @@ extension Collection.Windows: Swift::Collection {
 
     @inlinable
     public func index(_ i: Collection.Place<Base.Index>, offsetBy distance: Int) -> Collection.Place<Base.Index> {
-        moved(i, by: distance)
+        guard distance > .zero, let range = i.range else { return moved(i, by: distance) }
+        if let upper = base.index(range.upperBound, offsetBy: distance, limitedBy: base.endIndex) {
+            return Collection.Place(base.index(range.lowerBound, offsetBy: distance)..<upper)
+        }
+        precondition(distance == steps(from: i, to: .end))
+        return .end
     }
 
     @inlinable
@@ -51,7 +56,13 @@ extension Collection.Windows: Swift::Collection {
         offsetBy distance: Int,
         limitedBy limit: Collection.Place<Base.Index>
     ) -> Collection.Place<Base.Index>? {
-        moved(i, by: distance, until: limit)
+        guard distance > .zero, let range = i.range else { return moved(i, by: distance, until: limit) }
+        guard limit >= i else { return index(i, offsetBy: distance) }
+        let bound = limit.range?.upperBound ?? base.endIndex
+        if let upper = base.index(range.upperBound, offsetBy: distance, limitedBy: bound) {
+            return Collection.Place(base.index(range.lowerBound, offsetBy: distance)..<upper)
+        }
+        return limit.range == nil && distance == steps(from: i, to: .end) ? .end : nil
     }
 
     @inlinable
@@ -61,6 +72,16 @@ extension Collection.Windows: Swift::Collection {
 }
 
 extension Collection.Windows: Collection.Positioned {
+    @inlinable
+    func steps(from start: Collection.Place<Base.Index>, to end: Collection.Place<Base.Index>) -> Int {
+        switch (start.range, end.range) {
+        case (let first?, let last?): base.distance(from: first.lowerBound, to: last.lowerBound)
+        case (let first?, nil): base.distance(from: first.upperBound, to: base.endIndex) + 1
+        case (nil, let last?): -(base.distance(from: last.upperBound, to: base.endIndex) + 1)
+        case (nil, nil): .zero
+        }
+    }
+
     @inlinable
     func position(of i: Collection.Place<Base.Index>) -> Int {
         i.range.map { base.distance(from: base.startIndex, to: $0.lowerBound) }
