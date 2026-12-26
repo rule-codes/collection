@@ -48,6 +48,18 @@
         }
 
         @Test
+        func `Collection Pieces Index by hand`() throws {
+            let pieces = try #require(Collection.Pieces(base: Self.numbers, size: Self.two))
+            let start = pieces.startIndex
+            let second = pieces.index(after: start)
+            Self.record("Collection.Pieces.Index.==(_:_:)", expected: 0) { Benchmark.consume(start == second) }
+            Self.record("Collection.Pieces.Index.<(_:_:)", expected: 0) { Benchmark.consume(start < second) }
+            Self.record("Collection.Pieces.Index.hash(into:)", expected: 0) {
+                Benchmark.consume(second.hashValue)
+            }
+        }
+
+        @Test
         func `a split on a separator keeps one predicate that closes over it`() {
             let numbers = Self.numbers
             Self.record("Collection.Split.init(base:separator:limit:omitting:)", expected: 1) {
