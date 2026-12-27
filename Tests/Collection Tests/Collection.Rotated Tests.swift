@@ -129,10 +129,10 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         let one: Index::Index<String>.Count = .one
 
         #expect(rotated[idx0] == "c")
-        #expect(rotated[idx0 + one] == "d")
-        #expect(rotated[idx0 + count(2, for: String.self)] == "e")
-        #expect(rotated[idx0 + count(3, for: String.self)] == "a")
-        #expect(rotated[idx0 + count(4, for: String.self)] == "b")
+        #expect(rotated[idx0.advance.saturating(by: one)] == "d")
+        #expect(rotated[idx0.advance.saturating(by: count(2, for: String.self))] == "e")
+        #expect(rotated[idx0.advance.saturating(by: count(3, for: String.self))] == "a")
+        #expect(rotated[idx0.advance.saturating(by: count(4, for: String.self))] == "b")
     }
 
     @Test
@@ -140,10 +140,10 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         let rotated = Collection.Rotated(base: [1, 2, 3, 4, 5], startOffset: .one)
 
         let idx0: Index::Index<Int> = .zero
-        let idx1 = idx0 + count(1, for: Int.self)
-        let idx2 = idx0 + count(2, for: Int.self)
-        let idx3 = idx0 + count(3, for: Int.self)
-        let idx4 = idx0 + count(4, for: Int.self)
+        let idx1 = idx0.advance.saturating(by: count(1, for: Int.self))
+        let idx2 = idx0.advance.saturating(by: count(2, for: Int.self))
+        let idx3 = idx0.advance.saturating(by: count(3, for: Int.self))
+        let idx4 = idx0.advance.saturating(by: count(4, for: Int.self))
 
         #expect(rotated.index(after: idx0) == idx1)
         #expect(rotated.index(before: idx3) == idx2)
