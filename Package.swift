@@ -63,9 +63,17 @@ let package = Package(
         .target(
             name: "Collection",
             dependencies: [
-                .product(name: "Repetition", package: "repetition"),
-                .product(name: "Search", package: "search"),
-                .product(name: "Predicate", package: "predicate"),
+                .product(
+                    name: "Repetition",
+                    package: "repetition",
+                    condition: .when(traits: ["Repetition"])
+                ),
+                .product(name: "Search", package: "search", condition: .when(traits: ["Search"])),
+                .product(
+                    name: "Predicate",
+                    package: "predicate",
+                    condition: .when(traits: ["Repetition"])
+                ),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Order", package: "order"),
                 .product(name: "Index", package: "index"),
@@ -97,9 +105,17 @@ let package = Package(
                 .product(name: "Order", package: "order"),
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Property", package: "property"),
-                .product(name: "Predicate", package: "predicate"),
-                .product(name: "Repetition", package: "repetition"),
-                .product(name: "Search", package: "search"),
+                .product(
+                    name: "Predicate",
+                    package: "predicate",
+                    condition: .when(traits: ["Repetition"])
+                ),
+                .product(
+                    name: "Repetition",
+                    package: "repetition",
+                    condition: .when(traits: ["Repetition"])
+                ),
+                .product(name: "Search", package: "search", condition: .when(traits: ["Search"])),
             ],
             path: "Tests/Collection Tests"
         ),
