@@ -78,3 +78,37 @@ struct `Collection.Slice.Bounded Tests` {
         #expect(one != Collection.Slice.Bounded<UInt8>([1, 2, 4])[range])
     }
 }
+
+extension `Collection.Slice.Bounded Tests` {
+    @Test
+    func `an element outside the bounds of a slice stops`() async {
+        await #expect(processExitsWith: .failure) {
+            let slice = Collection.Slice.Bounded<UInt8>([1, 2, 3])[..<`Collection.Slice.Bounded Tests`.index(2)]
+            _ = slice[slice.endIndex]
+        }
+    }
+
+    @Test
+    func `a slice past either end of a slice stops`() async {
+        await #expect(processExitsWith: .failure) {
+            let slice = Collection.Slice.Bounded<UInt8>([1, 2, 3])[..<`Collection.Slice.Bounded Tests`.index(2)]
+            _ = slice[slice.startIndex..<`Collection.Slice.Bounded Tests`.index(3)]
+        }
+        await #expect(processExitsWith: .failure) {
+            let slice = Collection.Slice.Bounded<UInt8>([1, 2, 3])[`Collection.Slice.Bounded Tests`.index(1)...]
+            _ = slice[`Collection.Slice.Bounded Tests`.index(0)..<slice.endIndex]
+        }
+    }
+
+    @Test
+    func `a slice from past the end, or up to before the start, stops`() async {
+        await #expect(processExitsWith: .failure) {
+            let slice = Collection.Slice.Bounded<UInt8>([1, 2, 3])
+            _ = slice[`Collection.Slice.Bounded Tests`.index(4)...]
+        }
+        await #expect(processExitsWith: .failure) {
+            let slice = Collection.Slice.Bounded<UInt8>([1, 2, 3])[`Collection.Slice.Bounded Tests`.index(1)...]
+            _ = slice[..<`Collection.Slice.Bounded Tests`.index(0)]
+        }
+    }
+}

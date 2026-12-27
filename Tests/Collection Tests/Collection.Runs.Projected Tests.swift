@@ -52,3 +52,13 @@ extension `Collection.Runs.Projected Tests` {
         #expect(counter.calls == 3)
     }
 }
+
+extension `Collection.Runs.Projected Tests` {
+    @Test(arguments: Collection.Laws.Departure.allCases)
+    func `a use outside the bounds stops`(_ departure: Collection.Laws.Departure) async {
+        await #expect(processExitsWith: .failure) { [departure] in
+            let view = Collection.Runs.Projected(base: Collection.Laws.Lenient(count: 6)) { $0 / 4 }
+            departure(view)
+        }
+    }
+}

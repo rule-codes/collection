@@ -98,11 +98,12 @@ extension Collection.Product where First: Swift::Collection {
         if split.remainder >= width - column {
             rows += 1
             column -= width
-        } else if column + Swift::min(split.remainder, .zero) < .zero {
+        }
+        column += split.remainder
+        if column < .zero {
             rows -= 1
             column += width
         }
-        column += split.remainder
         let bound = rows < .zero ? first.startIndex : first.endIndex
         guard let row = first.index(i.first, offsetBy: rows, limitedBy: bound),
             row < first.endIndex || column == .zero

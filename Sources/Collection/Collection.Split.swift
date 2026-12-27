@@ -85,10 +85,9 @@ extension Collection.Split: Swift::BidirectionalCollection where Base: Swift::Bi
     public func index(before i: Index) -> Index {
         precondition(i > startIndex)
         if i == endIndex, limit != nil { return last }
-        var upper = i.place.range.map { base.index(before: $0.lowerBound) } ?? base.endIndex
-        if omission == .empty {
-            upper = base[..<upper].lastIndex { !separates($0) }.map { base.index(after: $0) } ?? upper
-        }
+        let bound = i.place.range.map { base.index(before: $0.lowerBound) } ?? base.endIndex
+        let last = omission == .nothing ? nil : base[..<bound].lastIndex { !separates($0) }
+        let upper = last.map { base.index(after: $0) } ?? bound
         let separator = base[..<upper].lastIndex(where: separates)
         let lower = separator.map { base.index(after: $0) } ?? base.startIndex
         return Index(place: Collection.Place(lower..<upper), splits: i.splits - 1)

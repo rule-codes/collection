@@ -8,7 +8,7 @@ public struct __CollectionRotated<Base: RandomAccessCollection> {
     let base: Base
 
     @usableFromInline
-    let _offset: Index::Index<Base.Element>.Offset
+    let _offset: Int
 
     @usableFromInline
     let _count: Index::Index<Base.Element>.Count
@@ -27,7 +27,7 @@ public struct __CollectionRotated<Base: RandomAccessCollection> {
             let normalized =
                 startOffset.difference.polarity == .negative && remainder != 0
                 ? UInt(count) - remainder : remainder
-            self._offset = Index::Index<Base.Element>.Offset(exactly: Int(normalized))
+            self._offset = Int(clamping: normalized)
         }
     }
 }
@@ -49,11 +49,7 @@ extension Collection.Rotated: Swift::RandomAccessCollection {
     @inlinable
     public func index(before i: Index::Index<Base.Element>) -> Index::Index<Base.Element> {
         precondition(i > startIndex)
-        do throws(Ordinal.Error) {
-            return try i.predecessor.exact()
-        } catch {
-            preconditionFailure()
-        }
+        return i.predecessor.saturating()
     }
 
     @inlinable
@@ -79,15 +75,9 @@ extension Collection.Rotated: Swift::RandomAccessCollection {
     @inlinable
     public subscript(position: Index::Index<Base.Element>) -> Base.Element {
         precondition(position < endIndex)
-        let physicalIndex: Index::Index<Base.Element>
-        do throws(Ordinal.Error) {
-            physicalIndex = try (position + _offset) % _count
-        } catch {
-            preconditionFailure()
-        }
-        return base[
-            base.index(base.startIndex, offsetBy: Int(bitPattern: physicalIndex.position))
-        ]
+        let steps = Int(bitPattern: position.position)
+        let rest = base.count - _offset
+        return base[base.index(base.startIndex, offsetBy: steps < rest ? steps + _offset : steps - rest)]
     }
 }
 

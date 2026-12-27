@@ -43,12 +43,14 @@ extension `Collection.Pairs Tests` {
         #expect(view.count == Int.max - 1)
         #expect(try #require(view.last) == (Int.max - 2, Int.max - 1))
     }
+}
 
-    @Test
-    func `subscript at endIndex stops`() async {
-        await #expect(processExitsWith: .failure) {
-            let view = Collection.Pairs(base: [1, 2])
-            _ = view[view.endIndex]
+extension `Collection.Pairs Tests` {
+    @Test(arguments: Collection.Laws.Departure.allCases)
+    func `a use outside the bounds stops`(_ departure: Collection.Laws.Departure) async {
+        await #expect(processExitsWith: .failure) { [departure] in
+            let view = Collection.Pairs(base: Collection.Laws.Lenient(count: 6))
+            departure(view)
         }
     }
 }

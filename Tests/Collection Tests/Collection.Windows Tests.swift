@@ -40,14 +40,6 @@ extension `Collection.Windows Tests` {
         #expect(view.last == Int.max - 3..<Int.max)
         #expect(view.dropFirst(Int.max - 3).elementsEqual([Int.max - 3..<Int.max]))
     }
-
-    @Test
-    func `subscript at endIndex stops`() async {
-        await #expect(processExitsWith: .failure) {
-            guard let view = Collection.Windows(base: [1], size: 1) else { return }
-            _ = view[view.endIndex]
-        }
-    }
 }
 
 extension `Collection.Windows Tests` {
@@ -61,5 +53,23 @@ extension `Collection.Windows Tests` {
         #expect(windows.startIndex.range == 0..<2)
         #expect(windows.endIndex == Collection.Place(nil))
         #expect(windows.endIndex.range == nil)
+    }
+}
+
+extension `Collection.Windows Tests` {
+    @Test(arguments: Collection.Laws.Departure.allCases)
+    func `a use outside the bounds stops`(_ departure: Collection.Laws.Departure) async {
+        await #expect(processExitsWith: .failure) { [departure] in
+            guard let view = Collection.Windows(base: Collection.Laws.Lenient(count: 6), size: 4) else { return }
+            departure(view)
+        }
+    }
+
+    @Test
+    func `a move back from the end of a view without windows stops`() async {
+        await #expect(processExitsWith: .failure) {
+            guard let view = Collection.Windows(base: Collection.Laws.Lenient(count: 2), size: 4) else { return }
+            _ = view.index(view.endIndex, offsetBy: -1)
+        }
     }
 }

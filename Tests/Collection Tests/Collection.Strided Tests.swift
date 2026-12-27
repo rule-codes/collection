@@ -43,3 +43,13 @@ extension `Collection.Strided Tests` {
         #expect(Array(whole) == [0])
     }
 }
+
+extension `Collection.Strided Tests` {
+    @Test(arguments: Collection.Laws.Departure.allCases.filter { $0 != .element })
+    func `a move outside the bounds stops`(_ departure: Collection.Laws.Departure) async {
+        await #expect(processExitsWith: .failure) { [departure] in
+            guard let view = Collection.Strided(base: Collection.Laws.Lenient(count: 6), step: 4) else { return }
+            departure(view)
+        }
+    }
+}

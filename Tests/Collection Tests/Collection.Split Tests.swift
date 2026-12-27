@@ -26,14 +26,6 @@ extension `Collection.Split Tests` {
         #expect(String(linear.joined(separator: ",")) == text)
     }
 
-    @Test
-    func `subscript at endIndex stops`() async {
-        await #expect(processExitsWith: .failure) {
-            let view = Collection.Split(base: [1], separator: 1)
-            _ = view[view.endIndex]
-        }
-    }
-
     @Test(
         arguments: ["", ",", ",,", "a", "ab", "a,b", ",a", "a,", "ab,,c", ",ab,c,,", ",,a,,b,,c,,"],
         [Sequence.Omission.nothing, .empty]
@@ -63,5 +55,15 @@ extension `Collection.Split Tests` {
         let view = Collection.Split(base: ",a,,b", separator: ",")
 
         #expect(Set(Array(view.indices) + view.indices + [view.endIndex]).count == 5)
+    }
+}
+
+extension `Collection.Split Tests` {
+    @Test(arguments: Collection.Laws.Departure.allCases)
+    func `a use outside the bounds stops`(_ departure: Collection.Laws.Departure) async {
+        await #expect(processExitsWith: .failure) { [departure] in
+            let view = Collection.Split(base: Collection.Laws.Lenient(count: 6), separator: 0, omitting: .empty)
+            departure(view)
+        }
     }
 }

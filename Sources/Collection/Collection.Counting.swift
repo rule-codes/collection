@@ -7,19 +7,21 @@ extension Collection {
 
 extension Collection.Counting {
     @usableFromInline
-    static func bounded(_ sizes: Swift::Range<Cardinal>, by available: Int) -> Swift::Range<Int> {
-        let upper = Swift::min(Int(clamping: sizes.upperBound), available + 1)
-        return Swift::min(Int(clamping: sizes.lowerBound), upper)..<upper
+    static func bounded(_ sizes: Swift::Range<Cardinal>, by available: Int) -> Swift::Range<UInt> {
+        bounded(from: sizes.lowerBound, below: Swift::min(UInt(sizes.upperBound), available.magnitude + 1))
     }
 
     @usableFromInline
-    static func bounded(_ sizes: Swift::ClosedRange<Cardinal>, by available: Int) -> Swift::Range<Int> {
-        let upper = Swift::min(Int(clamping: sizes.upperBound), available) + 1
-        return Swift::min(Int(clamping: sizes.lowerBound), upper)..<upper
+    static func bounded(_ sizes: Swift::ClosedRange<Cardinal>, by available: Int) -> Swift::Range<UInt> {
+        bounded(from: sizes.lowerBound, below: Swift::min(UInt(sizes.upperBound), available.magnitude) + 1)
+    }
+
+    private static func bounded(from lower: Cardinal, below upper: UInt) -> Swift::Range<UInt> {
+        Swift::min(UInt(lower), upper)..<upper
     }
 
     @inlinable
-    static func total(of sizes: Swift::Range<Int>, counted count: (Int) -> UInt?) -> Cardinal? {
+    static func total(of sizes: Swift::Range<UInt>, counted count: (UInt) -> UInt?) -> Cardinal? {
         var sum: UInt = .zero
         for size in sizes {
             guard let results = count(size) else { return nil }
@@ -31,13 +33,12 @@ extension Collection.Counting {
     }
 
     @usableFromInline
-    static func choices(of chosen: Int, from available: Int) -> UInt? {
-        guard chosen <= available else { return .zero }
+    static func choices(of chosen: UInt, from available: UInt) -> UInt? {
         let smaller = Swift::min(chosen, available - chosen)
         var result: UInt = 1
         for step in 0..<smaller {
-            let product = result.multipliedFullWidth(by: UInt(available - step))
-            let divisor = UInt(step + 1)
+            let product = result.multipliedFullWidth(by: available - step)
+            let divisor = step + 1
             guard product.high < divisor else { return nil }
             result = divisor.dividingFullWidth(product).quotient
         }
@@ -45,11 +46,10 @@ extension Collection.Counting {
     }
 
     @usableFromInline
-    static func arrangements(of length: Int, from available: Int) -> UInt? {
-        guard length <= available else { return .zero }
+    static func arrangements(of length: UInt, from available: UInt) -> UInt? {
         var result: UInt = 1
         for step in 0..<length {
-            let product = result.multipliedReportingOverflow(by: UInt(available - step))
+            let product = result.multipliedReportingOverflow(by: available - step)
             guard !product.overflow else { return nil }
             result = product.partialValue
         }
@@ -57,7 +57,8 @@ extension Collection.Counting {
     }
 
     @usableFromInline
-    static func arrangements(of length: Int, groups: [Int]) -> UInt? {
+    static func arrangements(of length: UInt, groups: [Int]) -> UInt? {
+        let length = Int(clamping: length)
         var sequences = [UInt](repeating: .zero, count: length + 1)
         sequences[0] = 1
         for group in groups {
@@ -65,7 +66,7 @@ extension Collection.Counting {
                 for taken in sequences.indices.prefix(Swift::min(group, size) + 1).dropFirst() {
                     let shorter = sequences[size - taken]
                     guard shorter != .zero else { continue }
-                    guard let places = choices(of: taken, from: size) else { return nil }
+                    guard let places = choices(of: taken.magnitude, from: size.magnitude) else { return nil }
                     let product = shorter.multipliedReportingOverflow(by: places)
                     let sum = sequences[size].addingReportingOverflow(product.partialValue)
                     guard !product.overflow, !sum.overflow else { return nil }

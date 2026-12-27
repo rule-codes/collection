@@ -9,13 +9,13 @@ extension Collection {
         let available: Int
 
         @usableFromInline
-        let lengths: Swift::Range<Int>
+        let lengths: Swift::Range<UInt>
 
         @usableFromInline
         let twins: [Int?]?
 
         @inlinable
-        init(base: Base, available: Int, lengths: Swift::Range<Int>, twins: [Int?]?) {
+        init(base: Base, available: Int, lengths: Swift::Range<UInt>, twins: [Int?]?) {
             self.base = base
             self.available = available
             self.lengths = lengths
@@ -28,7 +28,12 @@ extension Collection.Permutations {
     @inlinable
     public init(base: Base) {
         let available = base.count
-        self.init(base: base, available: available, lengths: available..<available + 1, twins: nil)
+        self.init(
+            base: base,
+            available: available,
+            lengths: available.magnitude..<available.magnitude + 1,
+            twins: nil
+        )
     }
 
     @inlinable
@@ -62,7 +67,7 @@ extension Collection.Permutations {
     public var total: Cardinal? {
         guard let twins else {
             return Collection.Counting.total(of: lengths) {
-                Collection.Counting.arrangements(of: $0, from: available)
+                Collection.Counting.arrangements(of: $0, from: available.magnitude)
             }
         }
         var roots: [Int] = []

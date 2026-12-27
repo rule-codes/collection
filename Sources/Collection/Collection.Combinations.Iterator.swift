@@ -4,7 +4,7 @@ extension Collection.Combinations {
         let view: Collection.Combinations<Base>
 
         @usableFromInline
-        var size: Int
+        var size: UInt
 
         @usableFromInline
         var positions: [Int]?
@@ -25,11 +25,10 @@ extension Collection.Combinations {
 extension Collection.Combinations.Iterator: Swift::IteratorProtocol {
     @inlinable
     public mutating func next() -> [Base.Element]? {
-        guard size < view.sizes.upperBound else { return nil }
         if !advance() {
-            if positions != nil { size += 1 }
             guard size < view.sizes.upperBound else { return nil }
-            positions = Swift::Array(0..<size)
+            positions = Swift::Array(0..<Int(clamping: size))
+            size += 1
         }
         let indices = indices ?? Swift::Array(view.base.indices)
         self.indices = indices

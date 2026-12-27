@@ -13,13 +13,29 @@ extension Collection {
         @inlinable
         public init?(base: Base, size: Cardinal) {
             guard size > .zero else { return nil }
+            let size = Swift::max(Int(clamping: size), 1)
             self.base = base
-            self.size = Int(clamping: size)
+            self.size = size
             self.startIndex = Collection.Place(
-                base.index(base.startIndex, offsetBy: self.size, limitedBy: base.endIndex)
+                base.index(base.startIndex, offsetBy: size, limitedBy: base.endIndex)
                     .map { base.startIndex..<$0 }
             )
         }
+    }
+}
+
+extension Collection.Windows {
+    @inlinable
+    func advanced(
+        _ range: Swift::Range<Base.Index>,
+        by distance: Int,
+        until limit: Collection.Place<Base.Index>
+    ) -> Collection.Place<Base.Index>? {
+        let bound = limit.range?.upperBound ?? base.endIndex
+        if let upper = base.index(range.upperBound, offsetBy: distance, limitedBy: bound) {
+            return Collection.Place(base.index(range.lowerBound, offsetBy: distance)..<upper)
+        }
+        return limit.range == nil && distance == steps(from: Collection.Place(range), to: .end) ? .end : nil
     }
 }
 
@@ -43,11 +59,8 @@ extension Collection.Windows: Swift::Collection {
     @inlinable
     public func index(_ i: Collection.Place<Base.Index>, offsetBy distance: Int) -> Collection.Place<Base.Index> {
         guard distance > .zero, let range = i.range else { return moved(i, by: distance) }
-        if let upper = base.index(range.upperBound, offsetBy: distance, limitedBy: base.endIndex) {
-            return Collection.Place(base.index(range.lowerBound, offsetBy: distance)..<upper)
-        }
-        precondition(distance == steps(from: i, to: .end))
-        return .end
+        guard let target = advanced(range, by: distance, until: .end) else { preconditionFailure() }
+        return target
     }
 
     @inlinable
@@ -58,11 +71,7 @@ extension Collection.Windows: Swift::Collection {
     ) -> Collection.Place<Base.Index>? {
         guard distance > .zero, let range = i.range else { return moved(i, by: distance, until: limit) }
         guard limit >= i else { return index(i, offsetBy: distance) }
-        let bound = limit.range?.upperBound ?? base.endIndex
-        if let upper = base.index(range.upperBound, offsetBy: distance, limitedBy: bound) {
-            return Collection.Place(base.index(range.lowerBound, offsetBy: distance)..<upper)
-        }
-        return limit.range == nil && distance == steps(from: i, to: .end) ? .end : nil
+        return advanced(range, by: distance, until: limit)
     }
 
     @inlinable
@@ -85,7 +94,7 @@ extension Collection.Windows: Collection.Positioned {
     @inlinable
     func position(of i: Collection.Place<Base.Index>) -> Int {
         i.range.map { base.distance(from: base.startIndex, to: $0.lowerBound) }
-            ?? (startIndex == .end ? .zero : base.count - size + 1)
+            ?? base.count - size + 1
     }
 
     @inlinable

@@ -5,24 +5,19 @@ extension Collection.Slice {
         let _elements: [Element]
 
         @usableFromInline
-        let _start: Index::Index<Element>
-
-        @usableFromInline
-        let _end: Index::Index<Element>
+        let _bounds: Range<Index::Index<Element>>
 
         @inlinable
-        init(_elements: [Element], start: Index::Index<Element>, end: Index::Index<Element>) {
+        init(_elements: [Element], bounds: Range<Index::Index<Element>>) {
             self._elements = _elements
-            self._start = start
-            self._end = end
+            self._bounds = bounds
         }
 
         @inlinable
         public init(_ elements: [Element]) {
             self.init(
                 _elements: elements,
-                start: .zero,
-                end: Index::Index<Element>(_unchecked: Ordinal::Ordinal(UInt(elements.count)))
+                bounds: .zero..<Index::Index<Element>(_unchecked: Ordinal::Ordinal(UInt(elements.count)))
             )
         }
     }
@@ -33,14 +28,14 @@ extension Collection.Slice.Bounded: Sendable where Element: Sendable {}
 extension Collection.Slice.Bounded: Collection.`Protocol` {
 
     @inlinable
-    public var startIndex: Index::Index<Element> { _start }
+    public var startIndex: Index::Index<Element> { _bounds.lowerBound }
 
     @inlinable
-    public var endIndex: Index::Index<Element> { _end }
+    public var endIndex: Index::Index<Element> { _bounds.upperBound }
 
     @inlinable
     public subscript(_ position: Index::Index<Element>) -> Element {
-        precondition(position >= _start && position < _end)
+        precondition(_bounds.contains(position))
         return _elements[Int(bitPattern: position.position)]
     }
 
@@ -52,9 +47,7 @@ extension Collection.Slice.Bounded: Collection.`Protocol` {
     @inlinable
     @_lifetime(borrow self)
     public borrowing func makeIterator() -> Iterator::Iterator.Chunk<Element> {
-        Iterator::Iterator.Chunk(
-            _elements.span.extracting(Int(bitPattern: _start.position)..<Int(bitPattern: _end.position))
-        )
+        Iterator::Iterator.Chunk(_elements.span.extracting(offsets))
     }
 }
 
@@ -62,17 +55,20 @@ extension Collection.Slice.Bounded: Collection.Slice.`Protocol` {
 
     @inlinable
     public subscript(bounds: Range<Index::Index<Element>>) -> Self {
-        precondition(bounds.lowerBound >= _start && bounds.upperBound <= _end)
-        return Self(_elements: _elements, start: bounds.lowerBound, end: bounds.upperBound)
+        precondition(bounds.lowerBound >= _bounds.lowerBound && bounds.upperBound <= _bounds.upperBound)
+        return Self(_elements: _elements, bounds: bounds)
     }
 }
 
 extension Collection.Slice.Bounded {
 
     @usableFromInline
-    var visible: ArraySlice<Element> {
-        _elements[Int(bitPattern: _start.position)..<Int(bitPattern: _end.position)]
+    var offsets: Range<Int> {
+        Int(bitPattern: _bounds.lowerBound.position)..<Int(bitPattern: _bounds.upperBound.position)
     }
+
+    @usableFromInline
+    var visible: ArraySlice<Element> { _elements[offsets] }
 }
 
 extension Collection.Slice.Bounded: Swift.Equatable where Element: Swift.Equatable {

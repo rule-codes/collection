@@ -40,12 +40,21 @@ extension `Collection.Pieces Tests` {
         #expect(view.count == 1 << 62)
         #expect(view.last == Int.max - 1..<Int.max)
     }
+}
+
+extension `Collection.Pieces Tests` {
+    @Test(arguments: Collection.Laws.Departure.allCases)
+    func `a use outside the bounds stops`(_ departure: Collection.Laws.Departure) async {
+        await #expect(processExitsWith: .failure) { [departure] in
+            guard let view = Collection.Pieces(base: Collection.Laws.Lenient(count: 6), size: 4) else { return }
+            departure(view)
+        }
+    }
 
     @Test
-    func `subscript at endIndex stops`() async {
-        await #expect(processExitsWith: .failure) {
-            guard let view = Collection.Pieces(base: [1], size: 1) else { return }
-            _ = view[view.endIndex]
-        }
+    func `each index is a key`() throws {
+        let view = try #require(Collection.Pieces(base: 0..<5, size: 2))
+
+        #expect(Set(Array(view.indices) + view.indices + [view.endIndex]).count == 4)
     }
 }

@@ -33,17 +33,19 @@ extension `Collection.Runs Tests` {
     }
 
     @Test
-    func `subscript at endIndex stops`() async {
-        await #expect(processExitsWith: .failure) {
-            let view = Collection.Runs(base: [1], where: <)
-            _ = view[view.endIndex]
-        }
-    }
-
-    @Test
     func `each index is a key`() {
         let view = Collection.Runs(base: [1, 3, 2, 1], where: <)
 
         #expect(Set(Array(view.indices) + view.indices + [view.endIndex]).count == 4)
+    }
+}
+
+extension `Collection.Runs Tests` {
+    @Test(arguments: Collection.Laws.Departure.allCases)
+    func `a use outside the bounds stops`(_ departure: Collection.Laws.Departure) async {
+        await #expect(processExitsWith: .failure) { [departure] in
+            let view = Collection.Runs(base: Collection.Laws.Lenient(count: 6)) { $1 % 4 != 0 }
+            departure(view)
+        }
     }
 }

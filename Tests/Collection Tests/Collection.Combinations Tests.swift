@@ -81,3 +81,23 @@ extension `Collection.Combinations Tests` {
         #expect(view.total == Cardinal(14_226_520_737_620_288_370))
     }
 }
+
+extension `Collection.Combinations Tests` {
+    @Test
+    func `the largest base has combinations of every size asked`() {
+        #expect(Collection.Combinations(base: 0..<Int.max, sizes: 0..<2).total == 9_223_372_036_854_775_808)
+        #expect(Collection.Combinations(base: 0..<Int.max, sizes: 0...1).total == 9_223_372_036_854_775_808)
+        #expect(Collection.Combinations(base: 0..<Int.max, sizes: 0...Cardinal(UInt.max)).total == nil)
+    }
+
+    @Test
+    func `a sum of totals that does not fit is absent`() {
+        #expect(Collection.Combinations(base: 0..<65, sizes: 0...65).total == nil)
+        #expect(Collection.Combinations(base: 0..<63, sizes: 0...63).total == 9_223_372_036_854_775_808)
+    }
+
+    @Test
+    func `a total that is exactly one step too large is absent`() {
+        #expect(Collection.Combinations(base: 0..<106, size: 17).total == nil)
+    }
+}

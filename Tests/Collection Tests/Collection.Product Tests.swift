@@ -55,14 +55,6 @@ extension `Collection.Product Tests` {
     }
 
     @Test
-    func `subscript at endIndex stops`() async {
-        await #expect(processExitsWith: .failure) {
-            let product = Collection.Product([1], [2])
-            _ = product[product.endIndex]
-        }
-    }
-
-    @Test
     func `an endless first factor is read only as far as the results asked`() {
         var read = 0
         let endless = AnyIterator<Int> {
@@ -159,5 +151,39 @@ extension `Collection.Product Tests` {
         #expect(product.index(after: index) == product.endIndex)
         #expect(product.endIndex.first == 2)
         #expect(product.endIndex.second == letters.startIndex)
+    }
+}
+
+extension `Collection.Product Tests` {
+    @Test(arguments: Collection.Laws.Departure.allCases)
+    func `a use outside the bounds stops`(_ departure: Collection.Laws.Departure) async {
+        await #expect(processExitsWith: .failure) { [departure] in
+            let view = Collection.Product(Collection.Laws.Lenient(count: 6), Collection.Laws.Lenient(count: 6))
+            departure(view)
+        }
+    }
+
+    @Test
+    func `a move back into a row as wide as an integer counts does not overflow`() {
+        let product = Collection.Product(0..<3, 0..<Int.max)
+
+        #expect(product.index(.init(first: 1, second: 5), offsetBy: -10) == .init(first: 0, second: Int.max - 5))
+        #expect(product.index(.init(first: 0, second: Int.max - 5), offsetBy: 10) == .init(first: 1, second: 5))
+    }
+
+    @Test
+    func `an empty second factor leaves no place to move to`() {
+        let product = Collection.Product([1, 2], [Int]())
+
+        #expect(product.index(product.startIndex, offsetBy: 1, limitedBy: product.endIndex) == nil)
+    }
+
+    @Test
+    func `a distance that fits is given where the whole rows between do not fit`() {
+        let even = Collection.Product(0..<3, 0..<1 << 62)
+        let odd = Collection.Product(0..<3, 0..<(1 << 62) + 1)
+
+        #expect(even.distance(from: .init(first: 0, second: 1), to: .init(first: 2, second: 0)) == Int.max)
+        #expect(odd.distance(from: .init(first: 2, second: 0), to: .init(first: 0, second: 3)) == -Int.max)
     }
 }

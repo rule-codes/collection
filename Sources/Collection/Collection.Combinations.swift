@@ -9,10 +9,10 @@ extension Collection {
         let available: Int
 
         @usableFromInline
-        let sizes: Swift::Range<Int>
+        let sizes: Swift::Range<UInt>
 
         @inlinable
-        init(base: Base, available: Int, sizes: Swift::Range<Int>) {
+        init(base: Base, available: Int, sizes: Swift::Range<UInt>) {
             self.base = base
             self.available = available
             self.sizes = sizes
@@ -49,7 +49,7 @@ extension Collection.Combinations {
     @inlinable
     public var total: Cardinal? {
         Collection.Counting.total(of: sizes) {
-            Collection.Counting.choices(of: $0, from: available)
+            Collection.Counting.choices(of: $0, from: available.magnitude)
         }
     }
 }

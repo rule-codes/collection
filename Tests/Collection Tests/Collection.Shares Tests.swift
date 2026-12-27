@@ -55,14 +55,6 @@ extension `Collection.Shares Tests` {
     }
 
     @Test
-    func `subscript at endIndex stops`() async {
-        await #expect(processExitsWith: .failure) {
-            guard let view = Collection.Shares(base: [1], count: 1) else { return }
-            _ = view[view.endIndex]
-        }
-    }
-
-    @Test
     func `an empty base is cut into zero shares`() throws {
         let view = try #require(Collection.Shares(base: [Int](), count: .zero))
 
@@ -74,5 +66,15 @@ extension `Collection.Shares Tests` {
         let view = try #require(Collection.Shares(base: [1, 2], count: 4))
 
         #expect(Set(Array(view.indices) + view.indices).count == 4)
+    }
+}
+
+extension `Collection.Shares Tests` {
+    @Test(arguments: Collection.Laws.Departure.allCases)
+    func `a use outside the bounds stops`(_ departure: Collection.Laws.Departure) async {
+        await #expect(processExitsWith: .failure) { [departure] in
+            guard let view = Collection.Shares(base: Collection.Laws.Lenient(count: 6), count: 4) else { return }
+            departure(view)
+        }
     }
 }

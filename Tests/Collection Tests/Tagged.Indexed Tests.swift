@@ -74,6 +74,13 @@
     }
 
     extension `Tagged.Indexed Tests`.`Tagged Indexed View Tests`.`Edge Case` {
+        @Test(.timeLimit(.minutes(1))) func `an element past the end of the wrapped collection stops`() async {
+            await #expect(processExitsWith: .failure) {
+                let nodes = Tagged<Node, Collection.Slice.Bounded<Int>>(_unchecked: Collection.Slice.Bounded([1, 2]))
+                _ = nodes[nodes.endIndex]
+            }
+        }
+
         @Test func `empty view preserves nonzero bounds`() {
             let nodes = Tagged<Node, IndexedSource<Int>>(IndexedSource([], base: 9))
             #expect(nodes.count == 0)

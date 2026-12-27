@@ -107,3 +107,19 @@ extension `Collection.Permutations Tests` {
         #expect(Collection.Permutations(base: 0..<3, lengths: 0...Cardinal(UInt.max)).total == 16)
     }
 }
+
+extension `Collection.Permutations Tests` {
+    @Test
+    func `the largest base has permutations of every length asked`() {
+        #expect(Collection.Permutations(base: 0..<Int.max).total == nil)
+        #expect(Collection.Permutations(base: 0..<Int.max, lengths: 0..<2).total == 9_223_372_036_854_775_808)
+        #expect(Collection.Permutations(base: 0..<Int.max, lengths: 0...1).total == 9_223_372_036_854_775_808)
+    }
+
+    @Test
+    func `a total of two large groups that does not fit is absent`() {
+        let base = [Int](repeating: 0, count: 50) + [Int](repeating: 1, count: 50)
+
+        #expect(Collection.Permutations(distinct: base).total == nil)
+    }
+}

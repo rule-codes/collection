@@ -277,4 +277,22 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         #expect(rotated.index(rotated.startIndex, offsetBy: 3) == rotated.endIndex)
         #expect(rotated.index(rotated.endIndex, offsetBy: -3) == rotated.startIndex)
     }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `a distance to a place past every integer stops`() async {
+        await #expect(processExitsWith: .failure) {
+            let rotated = Collection.Rotated(base: [1, 2, 3], startOffset: .one)
+            let foreign = Index::Index<Int>(_unchecked: Ordinal::Ordinal(UInt.max))
+            _ = rotated.distance(from: rotated.startIndex, to: foreign)
+        }
+    }
+
+    @Test
+    func `the largest base is rotated without overflow`() {
+        let rotated = Collection.Rotated(base: 0..<Int.max, startOffset: .init(exactly: -1))
+
+        #expect(rotated.first == Int.max - 1)
+        #expect(rotated.dropFirst().first == 0)
+        #expect(rotated.last == Int.max - 2)
+    }
 }

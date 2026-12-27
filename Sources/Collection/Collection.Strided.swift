@@ -12,8 +12,19 @@ extension Collection {
         public init?(base: Base, step: Cardinal) {
             guard step > .zero else { return nil }
             self.base = base
-            self.step = Int(clamping: step)
+            self.step = Swift::max(Int(clamping: step), 1)
         }
+    }
+}
+
+extension Collection.Strided {
+    @inlinable
+    func advanced(_ i: Base.Index, by distance: Int, until limit: Base.Index) -> Base.Index? {
+        let jump = distance.multipliedReportingOverflow(by: step)
+        if !jump.overflow, let target = base.index(i, offsetBy: jump.partialValue, limitedBy: limit) {
+            return target
+        }
+        return distance == steps(from: i, to: limit) ? limit : nil
     }
 }
 
@@ -36,23 +47,15 @@ extension Collection.Strided: Swift::Collection {
     @inlinable
     public func index(_ i: Base.Index, offsetBy distance: Int) -> Base.Index {
         guard distance > .zero else { return moved(i, by: distance) }
-        let jump = distance.multipliedReportingOverflow(by: step)
-        if !jump.overflow, let target = base.index(i, offsetBy: jump.partialValue, limitedBy: endIndex) {
-            return target
-        }
-        precondition(distance == steps(from: i, to: endIndex))
-        return endIndex
+        guard let target = advanced(i, by: distance, until: endIndex) else { preconditionFailure() }
+        return target
     }
 
     @inlinable
     public func index(_ i: Base.Index, offsetBy distance: Int, limitedBy limit: Base.Index) -> Base.Index? {
         guard distance > .zero else { return moved(i, by: distance, until: limit) }
         guard limit >= i else { return index(i, offsetBy: distance) }
-        let jump = distance.multipliedReportingOverflow(by: step)
-        if !jump.overflow, let target = base.index(i, offsetBy: jump.partialValue, limitedBy: limit) {
-            return target
-        }
-        return distance == steps(from: i, to: limit) ? limit : nil
+        return advanced(i, by: distance, until: limit)
     }
 
     @inlinable

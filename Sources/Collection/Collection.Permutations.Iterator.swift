@@ -4,10 +4,10 @@ extension Collection.Permutations {
         let view: Collection.Permutations<Base>
 
         @usableFromInline
-        var length: Int
+        var length: UInt
 
         @usableFromInline
-        var started: Bool
+        var size: Int
 
         @usableFromInline
         var slots: [Slot]
@@ -19,7 +19,7 @@ extension Collection.Permutations {
         init(_ view: Collection.Permutations<Base>) {
             self.view = view
             self.length = view.lengths.lowerBound
-            self.started = false
+            self.size = .zero
             self.slots = []
             self.filled = .zero
         }
@@ -34,16 +34,13 @@ extension Collection.Permutations.Iterator: Swift::IteratorProtocol {
 
     @inlinable
     public mutating func next<Result>(mapping transform: (Base.Element) -> Result) -> [Result]? {
-        guard length < view.lengths.upperBound else { return nil }
-        if started {
-            if advance() {
-                return slots[..<filled].map { transform(view.base[slots[$0.position].index]) }
-            }
-            length += 1
-            guard length < view.lengths.upperBound else { return nil }
+        if advance() {
+            return slots[..<filled].map { transform(view.base[slots[$0.position].index]) }
         }
-        started = true
-        return view.base.prefix(length).map(transform)
+        guard length < view.lengths.upperBound else { return nil }
+        size = Int(clamping: length)
+        length += 1
+        return view.base.prefix(size).map(transform)
     }
 
     @inlinable
@@ -64,14 +61,14 @@ extension Collection.Permutations.Iterator: Swift::IteratorProtocol {
 
     @inlinable
     mutating func fill() {
-        while filled < length, let position = candidate(from: .zero) {
+        while filled < size, let position = candidate(from: .zero) {
             place(position)
         }
     }
 
     @inlinable
     mutating func advance() -> Bool {
-        guard length > .zero, view.available > 1 else { return false }
+        guard size > .zero, view.available > 1 else { return false }
         if slots.isEmpty { slots = view.base.indices.map(Slot.init(index:)) }
         if filled == .zero { fill() }
         while filled > .zero {
@@ -84,6 +81,7 @@ extension Collection.Permutations.Iterator: Swift::IteratorProtocol {
                 return true
             }
         }
+        size = .zero
         return false
     }
 }

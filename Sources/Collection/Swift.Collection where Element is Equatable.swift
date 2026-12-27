@@ -5,26 +5,19 @@ extension Swift.Collection where Element: Equatable {
     // REASON: mirrors Swift.Collection.firstIndex(of:), for a needle of several elements.
     public func firstIndex<C: Swift.Collection>(of needle: C) -> Index?
     where C.Element == Element {
-        guard !needle.isEmpty else { return startIndex }
-        guard needle.count <= count else { return nil }
-        var i = startIndex
-        let searchEnd = index(endIndex, offsetBy: -needle.count + 1)
-        while i < searchEnd {
-            var matches = true
-            var selfIndex = i
-            var needleIndex = needle.startIndex
-            while needleIndex != needle.endIndex {
-                if self[selfIndex] != needle[needleIndex] {
-                    matches = false
-                    break
-                }
-                selfIndex = index(after: selfIndex)
-                needleIndex = needle.index(after: needleIndex)
+        let spare = count - needle.count
+        guard spare >= .zero else { return nil }
+        let last = index(startIndex, offsetBy: spare)
+        var start = startIndex
+        while start <= last {
+            var position = start
+            var sought = needle.startIndex
+            while sought != needle.endIndex, self[position] == needle[sought] {
+                formIndex(after: &position)
+                needle.formIndex(after: &sought)
             }
-            if matches {
-                return i
-            }
-            i = index(after: i)
+            if sought == needle.endIndex { return start }
+            formIndex(after: &start)
         }
         return nil
     }

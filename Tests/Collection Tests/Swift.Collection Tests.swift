@@ -27,5 +27,19 @@ extension `Swift.Collection Tests` {
         func `firstIndex of an absent subsequence returns nil`() {
             #expect([1, 2, 3].firstIndex(of: [2, 4]) == nil)
         }
+
+        @Test
+        func `a collection starts with itself`() {
+            #expect([1, 2].firstIndex(of: [1, 2]) == 0)
+        }
+
+        @Test
+        func `a collection that moves only forwards is searched`() {
+            let base: Set = [1, 2, 3, 4]
+            let last = Array(Array(base).suffix(2))
+
+            #expect(base.firstIndex(of: last) == base.index(base.startIndex, offsetBy: 2))
+            #expect(base.firstIndex(of: [5, 6]) == nil)
+        }
     }
 }
