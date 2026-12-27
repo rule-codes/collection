@@ -48,6 +48,25 @@
         }
 
         @Test
+        func `the first permutation makes one array and the second its slots too`() {
+            let plain = Collection.Permutations(base: Self.numbers, length: Self.two)
+            let distinct = Collection.Permutations(distinct: Self.numbers, length: Self.two)
+            Self.record("Collection.Permutations.Iterator.next()", expected: 1) {
+                var iterator = plain.makeIterator()
+                Benchmark.consume(iterator.next())
+            }
+            Self.record("Collection.Permutations.Iterator.next() of distinct", expected: 1) {
+                var iterator = distinct.makeIterator()
+                Benchmark.consume(iterator.next())
+            }
+            Self.record("Collection.Permutations.Iterator.next() twice of distinct", expected: 3) {
+                var iterator = distinct.makeIterator()
+                Benchmark.consume(iterator.next())
+                Benchmark.consume(iterator.next())
+            }
+        }
+
+        @Test
         func `Collection Pieces Index by hand`() throws {
             let pieces = try #require(Collection.Pieces(base: Self.numbers, size: Self.two))
             let start = pieces.startIndex

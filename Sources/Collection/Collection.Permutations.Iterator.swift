@@ -7,25 +7,21 @@ extension Collection.Permutations {
         var length: Int
 
         @usableFromInline
-        var positions: [Int]
-
-        @usableFromInline
-        var used: [Bool]
-
-        @usableFromInline
         var started: Bool
 
         @usableFromInline
-        var indices: [Base.Index]?
+        var slots: [Slot]
+
+        @usableFromInline
+        var filled: Int
 
         @inlinable
         init(_ view: Collection.Permutations<Base>) {
             self.view = view
             self.length = view.lengths.lowerBound
-            self.positions = []
-            self.used = []
             self.started = false
-            self.indices = nil
+            self.slots = []
+            self.filled = .zero
         }
     }
 }
@@ -39,45 +35,51 @@ extension Collection.Permutations.Iterator: Swift::IteratorProtocol {
     @inlinable
     public mutating func next<Result>(mapping transform: (Base.Element) -> Result) -> [Result]? {
         guard length < view.lengths.upperBound else { return nil }
-        if started, !advance() {
+        if started {
+            if advance() {
+                return slots[..<filled].map { transform(view.base[slots[$0.position].index]) }
+            }
             length += 1
-            started = false
             guard length < view.lengths.upperBound else { return nil }
         }
-        if !started {
-            started = true
-            if used.isEmpty { used = [Bool](repeating: false, count: view.available) }
-            fill()
-        }
-        let indices = indices ?? Swift::Array(view.base.indices)
-        self.indices = indices
-        return positions.map { transform(view.base[indices[$0]]) }
+        started = true
+        return view.base.prefix(length).map(transform)
     }
 
     @inlinable
     func candidate(from lowest: Int) -> Int? {
-        used.indices[lowest...].first { position in
-            guard !used[position] else { return false }
+        slots.indices[lowest...].first { position in
+            guard !slots[position].isUsed else { return false }
             guard let twin = view.twins?[position] else { return true }
-            return used[twin]
+            return slots[twin].isUsed
         }
     }
 
     @inlinable
+    mutating func place(_ position: Int) {
+        slots[filled].position = position
+        slots[position].isUsed = true
+        filled += 1
+    }
+
+    @inlinable
     mutating func fill() {
-        while positions.count < length, let position = candidate(from: .zero) {
-            positions.append(position)
-            used[position] = true
+        while filled < length, let position = candidate(from: .zero) {
+            place(position)
         }
     }
 
     @inlinable
     mutating func advance() -> Bool {
-        while let last = positions.popLast() {
-            used[last] = false
+        guard length > .zero, view.available > 1 else { return false }
+        if slots.isEmpty { slots = view.base.indices.map(Slot.init(index:)) }
+        if filled == .zero { fill() }
+        while filled > .zero {
+            filled -= 1
+            let last = slots[filled].position
+            slots[last].isUsed = false
             if let position = candidate(from: last + 1) {
-                positions.append(position)
-                used[position] = true
+                place(position)
                 fill()
                 return true
             }
