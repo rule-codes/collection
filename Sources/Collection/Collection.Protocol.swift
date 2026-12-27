@@ -37,7 +37,7 @@ extension Collection.`Protocol` where Self: ~Copyable {
             let end = endIndex
             var n = Cardinal.zero
             while i < end {
-                n += Cardinal.one
+                n = n.add.saturating(.one)
                 i = index(after: i)
             }
             return Index::Index<Element>.Count(_unchecked: n)
