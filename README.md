@@ -12,6 +12,14 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Collection", package: "collection")`
 - `.product(name: "Collection Test Support", package: "collection")`
 
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
 ## Products
 
 - `Collection` (library)
@@ -48,10 +56,12 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Collection.Permutations` (struct)
 - `Collection.Permutations.Iterator` (struct)
 - `Collection.Pieces` (struct)
+- `Collection.Pieces.Index` (struct)
 - `Collection.Place` (struct)
 - `Collection.Product` (struct)
 - `Collection.Product.Element` (typealias)
 - `Collection.Product.Index` (struct)
+- `Collection.Product.Iterator` (struct)
 - `Collection.Protocol` (protocol)
 - `Collection.Rotated` (typealias)
 - `Collection.Runs` (struct)
@@ -63,6 +73,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Collection.Slice.Bounded` (struct)
 - `Collection.Slice.Protocol` (protocol)
 - `Collection.Split` (struct)
+- `Collection.Split.Index` (struct)
 - `Collection.Strided` (struct)
 - `Collection.Windows` (struct)
 
