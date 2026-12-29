@@ -48,6 +48,15 @@
         }
 
         @Test
+        func `the first combination makes its slots and its result`() {
+            let view = Collection.Combinations(base: Self.numbers, size: Self.two)
+            Self.record("Collection.Combinations.Iterator.next()", expected: 2) {
+                var iterator = view.makeIterator()
+                Benchmark.consume(iterator.next())
+            }
+        }
+
+        @Test
         func `the first permutation makes one array and the second its slots too`() {
             let plain = Collection.Permutations(base: Self.numbers, length: Self.two)
             let distinct = Collection.Permutations(distinct: Self.numbers, length: Self.two)
