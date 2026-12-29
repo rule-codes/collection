@@ -70,13 +70,6 @@
     "writer": 10063
   },
   {
-    "place": "Sources/Collection/Collection.Combinations.Iterator.swift next range",
-    "digest": "2f2b715b7a2a2deb-f8b8a984762db0f2",
-    "claim": "safe",
-    "reason": "Int(clamping:) of an unsigned size is zero or more.",
-    "writer": 10063
-  },
-  {
     "place": "Sources/Collection/Collection.Counting.swift arrangements arithmetic",
     "digest": "1d423d5a8934dedd-cc24eb67119985cf",
     "claim": "safe",
@@ -137,13 +130,6 @@
     "digest": "641233c4087135db-cc24eb67119985cf",
     "claim": "safe",
     "reason": "group is above zero by the filter in Permutations.total and size is one of sequences.indices, so the count is at least 1.",
-    "writer": 10063
-  },
-  {
-    "place": "Sources/Collection/Collection.Counting.swift arrangements precondition",
-    "digest": "b5761d22b71ac2e1-cc24eb67119985cf",
-    "claim": "safe",
-    "reason": "length comes from Int(clamping:) of an unsigned length, so length + 1 is at least 1.",
     "writer": 10063
   },
   {
@@ -438,13 +424,6 @@
     "digest": "e90c5b45567392c0-a2e24af683c9ebf0",
     "claim": "safe",
     "reason": "place(_:) wrote the position of each of the first filled slots from what candidate(from:) gave, one of slots.indices.",
-    "writer": 10063
-  },
-  {
-    "place": "Sources/Collection/Collection.Permutations.Iterator.swift next precondition",
-    "digest": "c2fa646d7d0e47f7-a2e24af683c9ebf0",
-    "claim": "safe",
-    "reason": "size comes from Int(clamping:) of an unsigned length on the line before, so it is zero or more.",
     "writer": 10063
   },
   {
@@ -812,13 +791,6 @@
     "writer": 10063
   },
   {
-    "place": "Sources/Collection/Collection.Rotated.swift distance call",
-    "digest": "64c31ba387202e68-20b7fbd89fb05a89",
-    "claim": "precondition",
-    "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a distance to a place past every integer stops' holds the first use outside.",
-    "writer": 10063
-  },
-  {
     "place": "Sources/Collection/Collection.Rotated.swift distance precondition",
     "digest": "086a84f641e1611e-20b7fbd89fb05a89",
     "claim": "precondition",
@@ -851,13 +823,6 @@
     "digest": "be3d3f56afd2d759-e1c48424aa5e20d7",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'index offset past endIndex stops' holds the first use outside.",
-    "writer": 10063
-  },
-  {
-    "place": "Sources/Collection/Collection.Rotated.swift subscript arithmetic",
-    "digest": "0df2715c62c0aaa8-bb991832337a6b4d",
-    "claim": "safe",
-    "reason": "init sets _offset to a remainder of base.count, or to zero for an empty base, so it is from 0 to base.count.",
     "writer": 10063
   },
   {
@@ -1901,20 +1866,6 @@
     "digest": "4195f611ee0105bb-49cb976ac6119e07",
     "claim": "safe",
     "reason": "The guard before it holds spare >= 0, and spare is count less the count of needle, so it is at most count.",
-    "writer": 10063
-  },
-  {
-    "place": "Sources/Collection/Swift.Collection where Element is Equatable.swift firstIndex index",
-    "digest": "5151a3901d110a49-49cb976ac6119e07",
-    "claim": "safe",
-    "reason": "The loop condition holds sought != needle.endIndex, so there is an index after sought.",
-    "writer": 10063
-  },
-  {
-    "place": "Sources/Collection/Swift.Collection where Element is Equatable.swift firstIndex index",
-    "digest": "6d86a93c1801b4e1-49cb976ac6119e07",
-    "claim": "safe",
-    "reason": "The condition sought != needle.endIndex stands before it.",
     "writer": 10063
   },
   {
