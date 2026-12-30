@@ -128,3 +128,6 @@ where First: Swift::RandomAccessCollection, Second: Swift::RandomAccessCollectio
 
 extension Collection.Product: Swift::Sendable
 where First: Swift::Sendable, Second: Swift::Sendable {}
+
+extension Collection.Product: Swift.Equatable where First: Swift.Equatable, Second: Swift.Equatable {}
+extension Collection.Product: Swift.Hashable where First: Swift.Hashable, Second: Swift.Hashable {}

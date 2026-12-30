@@ -139,3 +139,6 @@ extension Collection.Permutations: Swift::Sequence {
 }
 
 extension Collection.Permutations: Swift::Sendable where Base: Swift::Sendable {}
+
+extension Collection.Permutations: Swift.Equatable where Base: Swift.Equatable {}
+extension Collection.Permutations: Swift.Hashable where Base: Swift.Hashable {}

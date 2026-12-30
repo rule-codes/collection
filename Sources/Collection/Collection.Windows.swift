@@ -118,3 +118,5 @@ extension Collection.Windows: Swift::BidirectionalCollection where Base: Swift::
 extension Collection.Windows: Swift::RandomAccessCollection where Base: Swift::RandomAccessCollection {}
 
 extension Collection.Windows: Swift::Sendable where Base: Swift::Sendable, Base.Index: Swift::Sendable {}
+
+extension Collection.Windows: Swift.Equatable where Base: Swift.Equatable {}

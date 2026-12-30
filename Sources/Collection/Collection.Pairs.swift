@@ -118,3 +118,6 @@ extension Collection.Pairs: Swift::BidirectionalCollection where Base: Swift::Bi
 extension Collection.Pairs: Swift::RandomAccessCollection where Base: Swift::RandomAccessCollection {}
 
 extension Collection.Pairs: Swift::Sendable where Base: Swift::Sendable {}
+
+extension Collection.Pairs: Swift.Equatable where Base: Swift.Equatable {}
+extension Collection.Pairs: Swift.Hashable where Base: Swift.Hashable {}

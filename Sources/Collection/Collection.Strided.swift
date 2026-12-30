@@ -94,3 +94,6 @@ extension Collection.Strided: Swift::BidirectionalCollection where Base: Swift::
 extension Collection.Strided: Swift::RandomAccessCollection where Base: Swift::RandomAccessCollection {}
 
 extension Collection.Strided: Swift::Sendable where Base: Swift::Sendable {}
+
+extension Collection.Strided: Swift.Equatable where Base: Swift.Equatable {}
+extension Collection.Strided: Swift.Hashable where Base: Swift.Hashable {}

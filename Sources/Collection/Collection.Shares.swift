@@ -104,3 +104,6 @@ extension Collection.Shares: Swift::BidirectionalCollection where Base: Swift::B
 extension Collection.Shares: Swift::RandomAccessCollection where Base: Swift::RandomAccessCollection {}
 
 extension Collection.Shares: Swift::Sendable where Base: Swift::Sendable {}
+
+extension Collection.Shares: Swift.Equatable where Base: Swift.Equatable {}
+extension Collection.Shares: Swift.Hashable where Base: Swift.Hashable {}

@@ -68,3 +68,5 @@ extension Collection.Pieces: Swift::BidirectionalCollection where Base: Swift::B
 extension Collection.Pieces: Swift::RandomAccessCollection where Base: Swift::RandomAccessCollection {}
 
 extension Collection.Pieces: Swift::Sendable where Base: Swift::Sendable, Base.Index: Swift::Sendable {}
+
+extension Collection.Pieces: Swift.Equatable where Base: Swift.Equatable {}

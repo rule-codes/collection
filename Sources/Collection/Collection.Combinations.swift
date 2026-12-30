@@ -62,3 +62,6 @@ extension Collection.Combinations: Swift::Sequence {
 }
 
 extension Collection.Combinations: Swift::Sendable where Base: Swift::Sendable {}
+
+extension Collection.Combinations: Swift.Equatable where Base: Swift.Equatable {}
+extension Collection.Combinations: Swift.Hashable where Base: Swift.Hashable {}
