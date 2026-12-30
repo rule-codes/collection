@@ -1,353 +1,381 @@
 [
   {
     "place": "Sources/Collection/Absorbed swift-tagged-collection/Tagged where Underlying is Collection.Protocol.swift subscript call",
-    "digest": "19111b46fe75d681-c6c8d22cfaa6cda0",
+    "digest": "22fbcf9f467c8f59-1d6e0300cc58c66d",
     "claim": "precondition",
     "reason": "The subscript hands its position on to the subscript(_:) that Collection.Protocol fixes for the value it wraps, which can neither throw nor give nothing: the caller hands over an index of the collection before its end; the exit test 'an element past the end of the wrapped collection stops' holds the first use outside.",
     "writer": 10063
   },
   {
-    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance arithmetic",
-    "digest": "23e8cb54df1b4c54-0ea2e64106c7def4",
+    "place": "Sources/Collection/Collection.Combinations.Iterator.swift next index",
+    "digest": "8a6653ba575345b8-68440451e30a4a08",
     "claim": "safe",
-    "reason": "The guard holds current[slot] < spare + slot, and position grows by one for each later place, so it stays below view.available.",
-    "writer": 10063
+    "reason": "count is size, which the guard above holds below view.sizes.upperBound, so it is at most view.available, the count of base; fresh holds one slot for each index of base, so offset, below count, is one of its indices.",
+    "writer": 11692
   },
   {
-    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance arithmetic",
-    "digest": "55f48b4282bef30c-0ea2e64106c7def4",
+    "place": "Sources/Collection/Collection.Combinations.Iterator.swift next range",
+    "digest": "6474163c2c7ac9be-68440451e30a4a08",
     "claim": "safe",
-    "reason": "current holds one number for each element chosen, and view.sizes ends at view.available, so the difference is zero or more.",
-    "writer": 10063
-  },
-  {
-    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance arithmetic",
-    "digest": "57768ab60f3c1cc5-0ea2e64106c7def4",
-    "claim": "safe",
-    "reason": "spare is view.available less current.count and $0 is below current.count, so the sum is below view.available.",
-    "writer": 10063
-  },
-  {
-    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance index",
-    "digest": "40720bbdba7098a7-0ea2e64106c7def4",
-    "claim": "safe",
-    "reason": "$0 is one of current.indices, which last(where:) walks.",
-    "writer": 10063
-  },
-  {
-    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance index",
-    "digest": "57e49143d3dd1f13-0ea2e64106c7def4",
-    "claim": "safe",
-    "reason": "later is one of current.indices[slot...].",
-    "writer": 10063
-  },
-  {
-    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance index",
-    "digest": "c7f51e92f3ca13a8-0ea2e64106c7def4",
-    "claim": "safe",
-    "reason": "slot is one of current.indices, which last(where:) gives.",
-    "writer": 10063
-  },
-  {
-    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance index",
-    "digest": "fcddc95919df365e-0ea2e64106c7def4",
-    "claim": "safe",
-    "reason": "slot is one of current.indices, which last(where:) gives.",
-    "writer": 10063
+    "reason": "length is only set from count, Int(clamping:) of an unsigned size, so it is zero or more.",
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Combinations.Iterator.swift next index",
-    "digest": "09b2625d7288038e-f8b8a984762db0f2",
+    "digest": "44cf4c0c69798fc4-68440451e30a4a08",
     "claim": "safe",
-    "reason": "indices holds the indices of base, so each of them has an element.",
-    "writer": 10063
+    "reason": "The index of a slot is one of base.indices, stored when next() made the slots, and nothing writes it afterwards, so base has an element there.",
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Combinations.Iterator.swift next index",
-    "digest": "9e03783b63b52a8e-f8b8a984762db0f2",
+    "digest": "9b2d5ddd3b6cbdbf-68440451e30a4a08",
     "claim": "safe",
-    "reason": "positions holds numbers below view.available, the count of base: init of a size keeps to view.sizes, and advance() stops the last at the last element.",
-    "writer": 10063
+    "reason": "The position of a chosen slot is below view.available, the number of slots: next() gives offsets below count, and advance() raises no position past the last element.",
+    "writer": 11692
+  },
+  {
+    "place": "Sources/Collection/Collection.Combinations.Iterator.swift next index",
+    "digest": "25b395fe341946b1-68440451e30a4a08",
+    "claim": "safe",
+    "reason": "$0 is below length, the number of elements chosen, which is at most view.available, the number of slots.",
+    "writer": 11692
+  },
+  {
+    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance arithmetic",
+    "digest": "35d1fd572bec1a9a-223cd4285e62210e",
+    "claim": "safe",
+    "reason": "length is a size next() took from view.sizes, which ends at view.available, so the difference is zero or more.",
+    "writer": 11692
+  },
+  {
+    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance range",
+    "digest": "6b81b5d3293940ed-223cd4285e62210e",
+    "claim": "safe",
+    "reason": "length is only set from count, Int(clamping:) of an unsigned size, so it is zero or more.",
+    "writer": 11692
+  },
+  {
+    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance index",
+    "digest": "69a43c65e53181a4-223cd4285e62210e",
+    "claim": "safe",
+    "reason": "$0 is below length, which is at most view.available, the number of slots current holds.",
+    "writer": 11692
+  },
+  {
+    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance arithmetic",
+    "digest": "30f29ff15d2e9774-223cd4285e62210e",
+    "claim": "safe",
+    "reason": "spare is view.available less length and $0 is below length, so the sum is below view.available.",
+    "writer": 11692
+  },
+  {
+    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance index",
+    "digest": "392b1e34a25c5e8e-223cd4285e62210e",
+    "claim": "safe",
+    "reason": "slot is one of 0..<length, which last(where:) gives, and length is at most the number of slots.",
+    "writer": 11692
+  },
+  {
+    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance range",
+    "digest": "e5b7ab5a6cc658c1-223cd4285e62210e",
+    "claim": "safe",
+    "reason": "slot is one of 0..<length, which last(where:) gives, so it is below length.",
+    "writer": 11692
+  },
+  {
+    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance arithmetic",
+    "digest": "73b75b1c1121f3e4-223cd4285e62210e",
+    "claim": "safe",
+    "reason": "The guard holds the position of slot below spare + slot, and position grows by one for each place from slot below length, so it ends at most at spare + length - 1, below view.available.",
+    "writer": 11692
+  },
+  {
+    "place": "Sources/Collection/Collection.Combinations.Iterator.swift advance index",
+    "digest": "39d5ad97edadc7c7-223cd4285e62210e",
+    "claim": "safe",
+    "reason": "later is in slot..<length, and length is at most the number of slots current holds.",
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift arrangements arithmetic",
-    "digest": "1d423d5a8934dedd-cc24eb67119985cf",
+    "digest": "1d423d5a8934dedd-e3e7fe19bec75d56",
     "claim": "safe",
     "reason": "taken is at most size by prefix(min(group, size) + 1).",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift arrangements arithmetic",
-    "digest": "48d540d388d3f1cf-cc24eb67119985cf",
+    "digest": "48d540d388d3f1cf-e3e7fe19bec75d56",
     "claim": "safe",
     "reason": "Permutations.total hands over lengths that bounded(_:by:) ends at the count of twins, an array of Int?, so length is far below the largest Int.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift arrangements arithmetic",
-    "digest": "b45f271b0146b97c-a846f59fd4900f27",
+    "digest": "b45f271b0146b97c-ce53b50c0a89ecc4",
     "claim": "safe",
     "reason": "step is below length, and Permutations.total hands over lengths that bounded(_:by:) ends at available.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift arrangements arithmetic",
-    "digest": "d932b15eb8a45ca4-cc24eb67119985cf",
+    "digest": "d932b15eb8a45ca4-e3e7fe19bec75d56",
     "claim": "safe",
     "reason": "The smaller of the two is at most size, one of sequences.indices, so one more is at most the count of sequences.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift arrangements index",
-    "digest": "2ad6a931183886ac-cc24eb67119985cf",
+    "digest": "2ad6a931183886ac-e3e7fe19bec75d56",
     "claim": "safe",
     "reason": "size is one of sequences.indices, which the loop walks.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift arrangements index",
-    "digest": "666a0d26f381ee7e-cc24eb67119985cf",
+    "digest": "666a0d26f381ee7e-e3e7fe19bec75d56",
     "claim": "safe",
     "reason": "taken is from 1 to at most size by prefix and dropFirst, so size - taken is from 0 to below size, an index of sequences.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift arrangements index",
-    "digest": "6eea03ac43b713b4-cc24eb67119985cf",
+    "digest": "6eea03ac43b713b4-e3e7fe19bec75d56",
     "claim": "safe",
     "reason": "sequences has length + 1 elements, so length is its last index.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift arrangements index",
-    "digest": "cf6be97dbd3545a8-cc24eb67119985cf",
+    "digest": "cf6be97dbd3545a8-e3e7fe19bec75d56",
     "claim": "safe",
     "reason": "sequences is made on the line before with length + 1 elements, at least one.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift arrangements precondition",
-    "digest": "641233c4087135db-cc24eb67119985cf",
+    "digest": "641233c4087135db-e3e7fe19bec75d56",
     "claim": "safe",
     "reason": "group is above zero by the filter in Permutations.total and size is one of sequences.indices, so the count is at least 1.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift bounded arithmetic",
-    "digest": "891ce4c6ac997ca7-b986512f9ae0dafd",
+    "digest": "891ce4c6ac997ca7-b45812274400e51e",
     "claim": "safe",
     "reason": "available is an Int, so its magnitude is at most half of the largest UInt, and one more fits.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift bounded arithmetic",
-    "digest": "fca7850df5c95729-b986512f9ae0dafd",
+    "digest": "fca7850df5c95729-b45812274400e51e",
     "claim": "safe",
     "reason": "The smaller of the two is at most the magnitude of an Int, half of the largest UInt, so one more fits.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift bounded range",
-    "digest": "7e33a6d793a36e83-91ae48728984a546",
+    "digest": "7e33a6d793a36e83-f2cc3533378e1919",
     "claim": "safe",
     "reason": "The lower bound is the smaller of lower and upper.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift choices arithmetic",
-    "digest": "aecf8d9944f42630-c8eaa99afbeb6a87",
+    "digest": "aecf8d9944f42630-777e82dd352d7248",
     "claim": "safe",
     "reason": "Both callers choose no more than there are: Combinations.total hands over sizes that bounded(_:by:) ends at available, and arrangements(of:groups:) a taken of at most size.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift choices arithmetic",
-    "digest": "fe49134d4ff88fff-c8eaa99afbeb6a87",
+    "digest": "fe49134d4ff88fff-777e82dd352d7248",
     "claim": "safe",
     "reason": "step is below smaller, which is at most available - chosen or chosen, so it is below available.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Counting.swift choices unseen",
-    "digest": "a99cc3f7dbac17c6-c8eaa99afbeb6a87",
+    "digest": "a99cc3f7dbac17c6-777e82dd352d7248",
     "claim": "safe",
     "reason": "It asks for a divisor above the high word of the product, and the guard before it holds product.high < divisor.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift distance call",
-    "digest": "46bbeae7abe019b8-30bfc4d66b915be5",
+    "digest": "1d46dba064341ae5-209651da11592700",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index call",
-    "digest": "3c97725823a4be4e-4aa38b9454bfb7b5",
+    "digest": "14861c0d13c122d9-40778c358b3cbcc4",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index call",
-    "digest": "9183d1a459b7faab-be1f9f0cd5559073",
+    "digest": "018c99da16dc08e3-d869ec17315f7430",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index call",
-    "digest": "983b10f52c96c8f3-4aa38b9454bfb7b5",
+    "digest": "1be4848cbebd324b-ebe6b413aa7e8554",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index call",
-    "digest": "cb80651f9be0c089-4aa38b9454bfb7b5",
+    "digest": "7b840baf0bef151c-c824a09903633a40",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index call",
-    "digest": "fd38f695d6ecc22f-be1f9f0cd5559073",
+    "digest": "da1da68cb6cd2ea7-6fa20c530aec9646",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index index",
-    "digest": "2edb5963ad5da223-f81c9349d78a286f",
+    "digest": "dcab4459a941b1b1-bfe9dbc0e45651e2",
     "claim": "safe",
     "reason": "The precondition before it holds i > startIndex, so the view has a pair and base has at least two elements before its end.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index index",
-    "digest": "65ee5a868d08fe77-7ca22d83bdff702c",
+    "digest": "b5e53a31beeb921a-a9802feb41328501",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index index",
-    "digest": "94968b29684c70ed-7ca22d83bdff702c",
+    "digest": "3e8db7624f1a3665-a9802feb41328501",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index index",
-    "digest": "a39a4e25bb2a01b1-f81c9349d78a286f",
+    "digest": "d823553866d8526a-bfe9dbc0e45651e2",
     "claim": "safe",
     "reason": "second is the lower end of a later pair, or the last index of a base with a pair, by the precondition i > startIndex, so there is an index before it.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index index",
-    "digest": "f30e6368be78f917-7ca22d83bdff702c",
+    "digest": "746312c00f1333ba-a9802feb41328501",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index precondition",
-    "digest": "23fdb48f3e9ee3b2-7ca22d83bdff702c",
+    "digest": "8b79c43ae38e8036-a9802feb41328501",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index precondition",
-    "digest": "262dc8d4173e5aba-f81c9349d78a286f",
+    "digest": "b4304346d10cc1fc-bfe9dbc0e45651e2",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(before:), which can neither throw nor give nothing: the caller hands over an index of this view after its start; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index precondition",
-    "digest": "92427d32e86512cd-be1f9f0cd5559073",
+    "digest": "4b67d781ac583ebd-d869ec17315f7430",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift index range",
-    "digest": "bd5348cb5a856e78-f81c9349d78a286f",
+    "digest": "8db476056e72bd5b-bfe9dbc0e45651e2",
     "claim": "safe",
     "reason": "The lower bound is base.index(before: second), which is before second.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift pair index",
-    "digest": "d85c90962e9dd114-7ca22d83bdff702c",
+    "digest": "afa4d7d5089ad05c-a9802feb41328501",
     "claim": "safe",
     "reason": "The guard before it gives nil where first is base.endIndex, so there is an index after first.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift pair range",
-    "digest": "cdff71a866320f59-77cf44fe6a984617",
+    "digest": "11e5696d733498a2-b2d1da9e182d3fde",
     "claim": "safe",
     "reason": "Every caller makes second with base.index(after: first) or takes both from one place in order, so first is before second.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift position index",
-    "digest": "24d1971379f4fd65-77cf44fe6a984617",
+    "digest": "8f7548317a9f022b-b2d1da9e182d3fde",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift steps arithmetic",
-    "digest": "0f4f2fca7f7287e0-77cf44fe6a984617",
+    "digest": "ee3613eadf49485a-b2d1da9e182d3fde",
     "claim": "safe",
     "reason": "last.upperBound is at or before base.endIndex, for pair(_:_:) gives no range that ends past it, so the distance is zero or more and its negation fits.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift steps index",
-    "digest": "a0450fd36d720418-77cf44fe6a984617",
+    "digest": "94d1b2fef6a168c0-b2d1da9e182d3fde",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift steps index",
-    "digest": "ca5f6369fdc4e917-77cf44fe6a984617",
+    "digest": "83f1e72c6c198a2b-b2d1da9e182d3fde",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift steps index",
-    "digest": "dcef8d73ef881b91-77cf44fe6a984617",
+    "digest": "a22e96c0e3f339d2-b2d1da9e182d3fde",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift subscript index",
-    "digest": "5a17e6201b9f9529-3d99e13969cf8b17",
+    "digest": "4692aa9eba374fe3-b2d1da9e182d3fde",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift subscript index",
-    "digest": "5d4a3fdfd100a860-3d99e13969cf8b17",
+    "digest": "a5eefc9afc756154-b2d1da9e182d3fde",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pairs.swift subscript precondition",
-    "digest": "a18bec4a1ae9d200-3d99e13969cf8b17",
+    "digest": "3d19dc7c30d9c785-b2d1da9e182d3fde",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift Collection.Permutations.Iterator.advance comparison",
@@ -358,1528 +386,1528 @@
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift advance arithmetic",
-    "digest": "dadf6089253611f5-af667530ec164b1d",
+    "digest": "6f6dc0a3a5bac9b0-e7604a1094b5a491",
     "claim": "safe",
     "reason": "last is an index of slots, so one more is at most its count.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift advance index",
-    "digest": "0d15405292d60469-af667530ec164b1d",
+    "digest": "6c13a70d3050778a-e7604a1094b5a491",
     "claim": "safe",
     "reason": "place(_:) wrote the position of each of the first filled slots from what candidate(from:) gave, one of slots.indices, and last is one of those.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift advance index",
-    "digest": "3c73a6a1b957a234-af667530ec164b1d",
+    "digest": "80d5638142a189ad-e7604a1094b5a491",
     "claim": "safe",
     "reason": "The loop condition holds filled > 0 and the line before takes one off, so filled is an index of the slots that place(_:) filled.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift candidate index",
-    "digest": "af04ea1bb759766e-fb1e3ff1163f52d8",
+    "digest": "79a2b30f0b5a9adf-6971956d2a2141e8",
     "claim": "safe",
     "reason": "position is one of slots.indices, which first(where:) walks.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift candidate index",
-    "digest": "b2393f91985d1e75-fb1e3ff1163f52d8",
+    "digest": "400652c965f54ca3-6971956d2a2141e8",
     "claim": "safe",
     "reason": "position is one of slots.indices, and twins(in:) gives one element for each element of base; slots has one element for each index of base, made by view.base.indices.map in advance().",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift candidate index",
-    "digest": "bf357db61a864ec0-fb1e3ff1163f52d8",
+    "digest": "191b556fb5714a50-6971956d2a2141e8",
     "claim": "safe",
     "reason": "lowest is .zero in fill(), or last + 1 in advance() where last is an index of slots, so it is at most the count of slots.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift candidate index",
-    "digest": "c60bf200fa587fdd-fb1e3ff1163f52d8",
+    "digest": "c6777ce442d22fe8-6971956d2a2141e8",
     "claim": "safe",
     "reason": "twins(in:) gives an earlier position as the twin, so it is an index of slots as well.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift next index",
-    "digest": "30a186d6402ac762-a2e24af683c9ebf0",
+    "digest": "335f8c3b3dcdb6da-996a5a29b4b88328",
     "claim": "safe",
     "reason": "Each slot holds an index of base in its index; place(_:) wrote the position of each of the first filled slots from what candidate(from:) gave, one of slots.indices.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift next index",
-    "digest": "634edc0035fd3371-a2e24af683c9ebf0",
+    "digest": "4f28bd42010a5cb0-996a5a29b4b88328",
     "claim": "safe",
     "reason": "filled grows by one in place(_:), which fill() calls while filled < size, and size is at most view.available, the count of slots.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift next index",
-    "digest": "e90c5b45567392c0-a2e24af683c9ebf0",
+    "digest": "aaefbe2501582030-996a5a29b4b88328",
     "claim": "safe",
     "reason": "place(_:) wrote the position of each of the first filled slots from what candidate(from:) gave, one of slots.indices.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift place index",
-    "digest": "1cd997a8a27455e7-7e814f13cd951b96",
+    "digest": "53c74e751b488f25-cdbf97df800b2862",
     "claim": "safe",
     "reason": "Both callers hand over a position that candidate(from:) gave, one of slots.indices.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.Iterator.swift place index",
-    "digest": "3956334fb70bda76-7e814f13cd951b96",
+    "digest": "be5f4a1eea8ba63e-cdbf97df800b2862",
     "claim": "safe",
     "reason": "fill() calls it while filled < size, and advance() after it took one off filled; size is at most view.available, the count of slots.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.swift init arithmetic",
-    "digest": "de5bb7796553189c-b46932f4d2c78569",
+    "digest": "de5bb7796553189c-0a9b1c1cda724568",
     "claim": "safe",
     "reason": "available is an Int, so its magnitude is at most half of the largest UInt, and one more fits.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.swift total arithmetic",
-    "digest": "4f7886d196788dff-760ca97086281cc5",
+    "digest": "4f7886d196788dff-e2a0dbe44f38bfc2",
     "claim": "safe",
     "reason": "Each position adds one to one group, so a group is at most the count of twins.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.swift total index",
-    "digest": "268ca26fc25ba902-760ca97086281cc5",
+    "digest": "268ca26fc25ba902-e2a0dbe44f38bfc2",
     "claim": "safe",
     "reason": "twins(in:) gives an earlier position as the twin, and roots holds one element for each position before this one.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Permutations.swift total index",
-    "digest": "3d4832e69606db2e-760ca97086281cc5",
+    "digest": "3d4832e69606db2e-e2a0dbe44f38bfc2",
     "claim": "safe",
     "reason": "root is position or an earlier root, so it is below twins.count, the size of groups.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pieces.swift index call",
-    "digest": "293a65a07d80f50f-41e591230c8fde70",
+    "digest": "cad036ef1160a5f7-199d265d93fa1e20",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pieces.swift index call",
-    "digest": "343ca6c8c1b9436b-ba9330123c510183",
+    "digest": "3f928bfd89e626c2-fce60b49eb438183",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(before:), which can neither throw nor give nothing: the caller hands over an index of this view after its start; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pieces.swift index call",
-    "digest": "e49ee67fbb8aa8bb-99e4a1c468ee3f8c",
+    "digest": "47637c8e1aee3648-5841a340f33d1d51",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pieces.swift index precondition",
-    "digest": "56fbdb58452fc199-9532f3e89fc6dc3a",
+    "digest": "6c6e4425784c9613-d6552fb433c96691",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pieces.swift index range",
-    "digest": "cfe00f8b7247b756-ba9330123c510183",
+    "digest": "5d8e766c42e8f611-07a9ed0b0adc3fb4",
     "claim": "safe",
     "reason": "The lower bound is starts.index(before: upper), which is before upper.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pieces.swift init call",
-    "digest": "5bd6f35b3ceda209-da4ab365a4bb68e3",
+    "digest": "e73d80b3c5ccea91-8cfd0babf9d5c4ec",
     "claim": "safe",
     "reason": "The condition before it takes first where base is empty, so here first is before the end.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pieces.swift init range",
-    "digest": "c79670b276b2c348-da4ab365a4bb68e3",
+    "digest": "f7a1f5210e93f4ce-8cfd0babf9d5c4ec",
     "claim": "safe",
     "reason": "The upper bound is first where base is empty, and else starts.index(after: first), which is after first.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pieces.swift piece call",
-    "digest": "64aa22269cd8e559-9532f3e89fc6dc3a",
+    "digest": "eff0e7223a4334d9-d6552fb433c96691",
     "claim": "safe",
     "reason": "The condition before it takes lower where lower is starts.endIndex, so here there is an index after it.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pieces.swift piece range",
-    "digest": "5eb5e0a83b37da76-9532f3e89fc6dc3a",
+    "digest": "209026b358881037-d6552fb433c96691",
     "claim": "safe",
     "reason": "The upper bound is lower at the end, and else starts.index(after: lower), which is after lower.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Pieces.swift subscript precondition",
-    "digest": "2eee471cfbb62233-99ae8f3c65d235d4",
+    "digest": "072e9647432d888d-c331e9fffbb96df7",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Positioned.swift moved arithmetic",
-    "digest": "6be2558616b5ea8f-58b57f7ca41f9934",
+    "digest": "8a267214b4891af2-c62ac1936a679813",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Positioned.swift moved call",
-    "digest": "3363dfec45e7025c-58b57f7ca41f9934",
+    "digest": "5df89e8c2b2726d8-de67875883c06188",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Positioned.swift moved call",
-    "digest": "3b1a683f9156bce9-58b57f7ca41f9934",
+    "digest": "f2b8c750a407fb71-de67875883c06188",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Positioned.swift moved call",
-    "digest": "403d10e50b59d2ae-2eff700a639861d4",
+    "digest": "e715fcb7008bca62-845c1d3222dc5aea",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Positioned.swift moved call",
-    "digest": "67f3976673c2befe-58b57f7ca41f9934",
+    "digest": "713f2ddb6815a173-2ca1dbff55cdb6e3",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Positioned.swift moved precondition",
-    "digest": "41a1d4666fbb5201-58b57f7ca41f9934",
+    "digest": "7524b1b1cdb8bd12-c62ac1936a679813",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Positioned.swift moved precondition",
-    "digest": "e8eae2cabbd7ffec-58b57f7ca41f9934",
+    "digest": "03cd8953e0458c99-c62ac1936a679813",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Positioned.swift steps arithmetic",
-    "digest": "818f490bf76d5984-58b57f7ca41f9934",
+    "digest": "e8ef8bc83539d6f1-c62ac1936a679813",
     "claim": "safe",
     "reason": "position(of:) counts the places of a view before an index, so both are from 0 to its count and their difference fits.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift column index",
-    "digest": "644685f1e870ddf0-0952928c00d9ee15",
+    "digest": "ccc6e40707b0a53a-c27fd07081748a78",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift count arithmetic",
-    "digest": "f8180a7bfcc6fb77-384bb466cb2a21b3",
+    "digest": "f8180a7bfcc6fb77-380fcde8e2ac45fc",
     "claim": "precondition",
     "reason": "Swift.Collection fixes count, an Int, which can neither throw nor give nothing: the product of the two counts has to fit in an Int; the exit test 'a count that does not fit stops' holds one that does not, and index(_:offsetBy:) moves over such a product without it.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift distance arithmetic",
-    "digest": "2b2ca18c6675b485-c4e0a92e4d0f6ea6",
+    "digest": "a3bfb610c616a330-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the two indices are no further apart than an Int counts; the test 'a distance that fits is given where the whole rows between do not fit' holds the largest distances both ways.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift distance arithmetic",
-    "digest": "3b00ce34d7cb57b8-c4e0a92e4d0f6ea6",
+    "digest": "8e99e2df72e07e25-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the two indices are no further apart than an Int counts; the test 'a distance that fits is given where the whole rows between do not fit' holds the largest distances both ways.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift distance arithmetic",
-    "digest": "60a4de788a0e6064-c4e0a92e4d0f6ea6",
+    "digest": "b2dd9cacae846db9-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the two indices are no further apart than an Int counts; the test 'a distance that fits is given where the whole rows between do not fit' holds the largest distances both ways.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift distance arithmetic",
-    "digest": "8e5ed86855df9571-c4e0a92e4d0f6ea6",
+    "digest": "5a619d02ca0870b7-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the two indices are no further apart than an Int counts; the test 'a distance that fits is given where the whole rows between do not fit' holds the largest distances both ways.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift distance arithmetic",
-    "digest": "9a863873d5161eae-c4e0a92e4d0f6ea6",
+    "digest": "bc522f4b78aecb04-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the two indices are no further apart than an Int counts; the test 'a distance that fits is given where the whole rows between do not fit' holds the largest distances both ways.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift distance arithmetic",
-    "digest": "bddc708372ae4952-c4e0a92e4d0f6ea6",
+    "digest": "7a5bc64516abc63a-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the two indices are no further apart than an Int counts; the test 'a distance that fits is given where the whole rows between do not fit' holds the largest distances both ways.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift distance arithmetic",
-    "digest": "f7b0774bc64288c2-c4e0a92e4d0f6ea6",
+    "digest": "4662d6e7713c6c07-81f6ff6a45e81f9d",
     "claim": "safe",
     "reason": "column(of:) gives the distance from second.startIndex to an index of second, so both are from 0 to second.count and their difference fits.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift distance call",
-    "digest": "2e341c88b3c73063-c4e0a92e4d0f6ea6",
+    "digest": "a72483e4c469ee53-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift distance call",
-    "digest": "3b98663e319af1af-c4e0a92e4d0f6ea6",
+    "digest": "53cfbfb1cd907534-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift index call",
-    "digest": "203fcc7770d89462-c4e0a92e4d0f6ea6",
+    "digest": "c126f9aa6acc72d0-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift index call",
-    "digest": "30806b481ec329d6-c4e0a92e4d0f6ea6",
+    "digest": "589dae0e557b6584-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift index call",
-    "digest": "e23455347d9e9be5-c4e0a92e4d0f6ea6",
+    "digest": "1cd0e858251a9292-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift index index",
-    "digest": "cf011756a450a778-3038b83914ec986c",
+    "digest": "490170c6f70fa726-6465f6b9364c07cb",
     "claim": "safe",
     "reason": "The precondition before it holds i > startIndex, and startIndex is endIndex where second is empty, so second has a last element.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift index precondition",
-    "digest": "05dedbbb1b30226a-3038b83914ec986c",
+    "digest": "1fc3cc099bdf79e7-6465f6b9364c07cb",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(before:), which can neither throw nor give nothing: the caller hands over an index of this view after its start; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift index precondition",
-    "digest": "0ba73aff58b389ce-c4e0a92e4d0f6ea6",
+    "digest": "bc356162d86ab1db-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift index precondition",
-    "digest": "afc96bd93eba077d-6d15426feef2915d",
+    "digest": "cb0698117d0023a3-f80d9f8eba3352c4",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift subscript precondition",
-    "digest": "055de417235717f2-e661c794ea4a79f9",
+    "digest": "602f342c776ada8d-342a175dce8109dd",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift target arithmetic",
-    "digest": "39dbba84c24fd75e-c4e0a92e4d0f6ea6",
+    "digest": "aee89701c14747b6-81f6ff6a45e81f9d",
     "claim": "safe",
     "reason": "column is from 0 to width by column(of:), so column - width is from -width to 0.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift target arithmetic",
-    "digest": "73196f711e7bed3e-c4e0a92e4d0f6ea6",
+    "digest": "fc3bc3bc6ffadf83-81f6ff6a45e81f9d",
     "claim": "safe",
     "reason": "Where the remainder reaches width - column, the branch before it took a width off column, so the sum is from 0 to below width; else it is below width too, and above -width.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift target arithmetic",
-    "digest": "a07971ee4d9988c9-c4e0a92e4d0f6ea6",
+    "digest": "130b0f50cdad9759-81f6ff6a45e81f9d",
     "claim": "safe",
     "reason": "rows is distance divided by width. Only a width of 2 or more has a negative remainder, so rows is at least half the smallest Int.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift target arithmetic",
-    "digest": "b7b6a22794bb3a03-c4e0a92e4d0f6ea6",
+    "digest": "b485a585b8610758-81f6ff6a45e81f9d",
     "claim": "safe",
     "reason": "column comes from column(of:), so it is from 0 to second.count, which is width.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift target arithmetic",
-    "digest": "efaf56aa3654d902-c4e0a92e4d0f6ea6",
+    "digest": "f9521c0a316c1540-81f6ff6a45e81f9d",
     "claim": "safe",
     "reason": "rows is distance divided by width. Only a width of 2 or more has a remainder that reaches width - column, so rows is at most half the largest Int.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift target call",
-    "digest": "343b3b4ea5bef701-c4e0a92e4d0f6ea6",
+    "digest": "8113c848a61f2a75-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift target index",
-    "digest": "5229e5b0e5cae869-c4e0a92e4d0f6ea6",
+    "digest": "fab16ef1faa772fd-81f6ff6a45e81f9d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Product.swift target index",
-    "digest": "a5c4559f026de041-c4e0a92e4d0f6ea6",
+    "digest": "aac86510d53cca9c-81f6ff6a45e81f9d",
     "claim": "safe",
     "reason": "column is from 0 to below second.count by the branches above, so the index is one of second.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Protocol where Self is ~Copyable, Element is Copyable.swift first call",
-    "digest": "0cb939334a1df59a-5a420c6552c05d60",
+    "digest": "72688a755f7be423-6381f52f7861e9e9",
     "claim": "safe",
     "reason": "The condition isEmpty before it takes nil where startIndex is endIndex, so here there is an element at startIndex.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Rotated.swift distance precondition",
-    "digest": "086a84f641e1611e-20b7fbd89fb05a89",
+    "digest": "b96ef135384f74b3-010917093f6bb270",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a distance to a place past every integer stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Rotated.swift index precondition",
-    "digest": "277444c6ea644786-e1c48424aa5e20d7",
+    "digest": "907fca4579b1bd47-ea89f3fcbb63e276",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'index after endIndex stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Rotated.swift index precondition",
-    "digest": "78bca7dec670bf2e-e1c48424aa5e20d7",
+    "digest": "04b3d3fa9f96edfe-ea89f3fcbb63e276",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'index offset before startIndex stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Rotated.swift index precondition",
-    "digest": "7d8187bf56d763fd-1159a05b5c92e87e",
+    "digest": "b11bd80081a445b9-695cf4dd1a8db525",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(before:), which can neither throw nor give nothing: the caller hands over an index of this view after its start; the exit test 'index before startIndex stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Rotated.swift index precondition",
-    "digest": "be3d3f56afd2d759-e1c48424aa5e20d7",
+    "digest": "b66b6c72af906aa7-ea89f3fcbb63e276",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'index offset past endIndex stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Rotated.swift subscript arithmetic",
-    "digest": "1412c5baa429b9aa-bb991832337a6b4d",
+    "digest": "f21c97b37ed8b39c-717140a2ea099dac",
     "claim": "safe",
     "reason": "The condition steps < rest holds here and rest is base.count - _offset, so the sum is below base.count.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Rotated.swift subscript arithmetic",
-    "digest": "fd77ce56da48bff3-bb991832337a6b4d",
+    "digest": "018d60d16507b2c8-717140a2ea099dac",
     "claim": "safe",
     "reason": "The condition steps < rest failed here, and both are zero or more, so the difference is from 0 to steps.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Rotated.swift subscript index",
-    "digest": "28e853464a38d1cc-bb991832337a6b4d",
+    "digest": "8e13ff8cd5b7bb6c-717140a2ea099dac",
     "claim": "safe",
     "reason": "Both offsets are from 0 to below base.count: steps < rest gives steps + _offset < base.count, and else steps - rest is below _offset.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Rotated.swift subscript index",
-    "digest": "ae763bf282ade604-bb991832337a6b4d",
+    "digest": "01ff3696e948ab02-717140a2ea099dac",
     "claim": "safe",
     "reason": "The precondition before it holds position < endIndex, and the offset is steps + _offset below base.count, or steps - rest from 0 to below _offset, so it reaches an element.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Rotated.swift subscript precondition",
-    "digest": "b71f14a11eca174f-bb991832337a6b4d",
+    "digest": "33992a1c7416c179-717140a2ea099dac",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'subscript at endIndex stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift index call",
-    "digest": "b07f73cbf4e1ed49-a525c3d364e4ff65",
+    "digest": "68c7f9a37580b9d8-a1f6452baadbf1dc",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift index index",
-    "digest": "36e183bd5baf224a-56f559c7845c7bb4",
+    "digest": "af8a5ab6c94b9a3c-c6abcee969850467",
     "claim": "safe",
     "reason": "The loop runs while lower > base.startIndex, so there is an index before lower.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift index index",
-    "digest": "7626e87cad046f42-56f559c7845c7bb4",
+    "digest": "1cf76d6d0da305b5-c6abcee969850467",
     "claim": "safe",
     "reason": "lower is base.index(before: upper) on the line before, so it holds an element.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift index index",
-    "digest": "7e9c7480724d3716-56f559c7845c7bb4",
+    "digest": "d37edd71a097f793-c6abcee969850467",
     "claim": "safe",
     "reason": "previous is base.index(before: lower) with lower above base.startIndex, so it holds an element.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift index index",
-    "digest": "a12282c187d1683d-56f559c7845c7bb4",
+    "digest": "8d8026704cbcd82d-c6abcee969850467",
     "claim": "safe",
     "reason": "The precondition before it holds i > startIndex, so upper is after the first run, which starts at base.startIndex, and has an index before it.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift index precondition",
-    "digest": "41ee21ae17682224-a525c3d364e4ff65",
+    "digest": "9bac5e7ca00130ce-a1f6452baadbf1dc",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift index precondition",
-    "digest": "d9a5d5fb52c94a03-56f559c7845c7bb4",
+    "digest": "d114f2ef372d8b14-c6abcee969850467",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(before:), which can neither throw nor give nothing: the caller hands over an index of this view after its start; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift index range",
-    "digest": "0f658a4d1bf82fce-56f559c7845c7bb4",
+    "digest": "f500439cd9923091-c6abcee969850467",
     "claim": "safe",
     "reason": "lower starts at base.index(before: upper) and only moves back, so it is before upper.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift run index",
-    "digest": "a756a104ddb0c290-8ec6a32f762db080",
+    "digest": "cd0454311151e7c5-2074b8daaec7d057",
     "claim": "safe",
     "reason": "The condition upper < base.endIndex stands before it.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift run range",
-    "digest": "d828965839e323f8-8ec6a32f762db080",
+    "digest": "f265f571dfe1217f-2074b8daaec7d057",
     "claim": "safe",
     "reason": "upper starts at base.index(after: lower) and only moves forward, so lower is before upper.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift subscript index",
-    "digest": "897d8a9d46228fdc-d91410efbfb7988d",
+    "digest": "e9ca698b54603be8-3f1d059f0a6af4b8",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift subscript index",
-    "digest": "9a8ce9c03461998a-d91410efbfb7988d",
+    "digest": "2ef1891cad0fbe8f-3f1d059f0a6af4b8",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.Projected.swift subscript precondition",
-    "digest": "95475d668b6095b4-d91410efbfb7988d",
+    "digest": "4fae8559c35a475e-3f1d059f0a6af4b8",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.swift index index",
-    "digest": "96a0e609ccec529b-e69826f50a6c90a7",
+    "digest": "2bb5d87384ab19b4-b4678c52ee20ec5a",
     "claim": "safe",
     "reason": "lower is base.index(before: upper) or an earlier previous, so it holds an element.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.swift index index",
-    "digest": "bb468fbd8ed074ec-e69826f50a6c90a7",
+    "digest": "8cdaba2c87ba406e-b4678c52ee20ec5a",
     "claim": "safe",
     "reason": "The precondition before it holds i > startIndex, so upper is after the first run, which starts at base.startIndex, and has an index before it.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.swift index index",
-    "digest": "c57ba645633843ac-e69826f50a6c90a7",
+    "digest": "62cf3697b59c8fc0-b4678c52ee20ec5a",
     "claim": "safe",
     "reason": "previous is base.index(before: lower) with lower above base.startIndex, so it holds an element.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.swift index index",
-    "digest": "e731aab31c4b3332-e69826f50a6c90a7",
+    "digest": "7cc82d8136dfd83b-b4678c52ee20ec5a",
     "claim": "safe",
     "reason": "The loop runs while lower > base.startIndex, so there is an index before lower.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.swift index precondition",
-    "digest": "84b00bafbe5c7c6f-6c0e78d9ae2f195a",
+    "digest": "76d581b7a9e5885e-c4532f9aa5162d81",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.swift index precondition",
-    "digest": "9c48ba4af20a0e1f-e69826f50a6c90a7",
+    "digest": "ac61d6bb5e32949f-b4678c52ee20ec5a",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(before:), which can neither throw nor give nothing: the caller hands over an index of this view after its start; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.swift index range",
-    "digest": "e2c52a8985c57980-e69826f50a6c90a7",
+    "digest": "ef15df1231c58d70-b4678c52ee20ec5a",
     "claim": "safe",
     "reason": "lower starts at base.index(before: upper) and only moves back, so it is before upper.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.swift run index",
-    "digest": "04b9860122c19b3b-9869e091d43160e3",
+    "digest": "7d8302457f88eca7-d6709e9bac6aeb82",
     "claim": "safe",
     "reason": "The condition upper < base.endIndex stands before it.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.swift run index",
-    "digest": "f710a1cc4c8df350-9869e091d43160e3",
+    "digest": "33419b0a049d9e74-d6709e9bac6aeb82",
     "claim": "safe",
     "reason": "last is lower, which the guard holds before base.endIndex, or an earlier upper that the loop condition held before it.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.swift run range",
-    "digest": "5791e8155efb44be-9869e091d43160e3",
+    "digest": "4c131ea8fdd85351-d6709e9bac6aeb82",
     "claim": "safe",
     "reason": "upper starts at base.index(after: lower) and only moves forward, so lower is before upper.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.swift subscript index",
-    "digest": "7bb8e463adaca67f-bf9026d728e2db50",
+    "digest": "e29421d2e16a73c6-13cb87a4052463df",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Runs.swift subscript precondition",
-    "digest": "81e8cb1fecc5649d-bf9026d728e2db50",
+    "digest": "81c40ca2507c7be6-13cb87a4052463df",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift index arithmetic",
-    "digest": "2f5f7be1c2bae416-92c69f2a55ea5a90",
+    "digest": "2f572d39edb1df4a-9b7bd92f95677502",
     "claim": "safe",
     "reason": "The precondition before it holds i < endIndex, whose position is count, so the sum is at most count.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift index arithmetic",
-    "digest": "5655a3e041f09ba8-8dd2725cbe02602d",
+    "digest": "563d06c5698c03f3-bc433fe37d20ca2d",
     "claim": "safe",
     "reason": "size(at:) gives size or size + 1, both zero or more, so the negation fits.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift index arithmetic",
-    "digest": "61e4b967001f74d5-8dd2725cbe02602d",
+    "digest": "d8b3d33d0224b87e-bc433fe37d20ca2d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift index arithmetic",
-    "digest": "68ccc3a47622a582-8dd2725cbe02602d",
+    "digest": "9753576b8c2ccca6-bc433fe37d20ca2d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift index call",
-    "digest": "65e0e90395de2b36-b85fc5ff0366befd",
+    "digest": "cc6588b82ce1b473-15dcc48364342b44",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift index call",
-    "digest": "e6b9760677fb70a0-b9f1e1cf09edd91d",
+    "digest": "1c9dbd8145813ef2-24694160fec9127f",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift index index",
-    "digest": "1b9024f0f2dbf06c-8dd2725cbe02602d",
+    "digest": "a078eeab1d508f76-bc433fe37d20ca2d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift index index",
-    "digest": "cb114021c8b263b2-8dd2725cbe02602d",
+    "digest": "728cf98761618d5c-bc433fe37d20ca2d",
     "claim": "safe",
     "reason": "The precondition before it holds i.position > 0, and share(at:from:) ended share previous at upper, so size(at: previous) elements stand before upper.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift index precondition",
-    "digest": "1ff064d33765e087-92c69f2a55ea5a90",
+    "digest": "3869466fbfc05f77-9b7bd92f95677502",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift index precondition",
-    "digest": "df23c294e6647130-8dd2725cbe02602d",
+    "digest": "2bff099496d31317-bc433fe37d20ca2d",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(before:), which can neither throw nor give nothing: the caller hands over an index of this view after its start; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift index range",
-    "digest": "fc94ced59c70520d-8dd2725cbe02602d",
+    "digest": "cff8d649e38a1728-bc433fe37d20ca2d",
     "claim": "safe",
     "reason": "size(at:) is zero or more, so the lower bound is at or before upper.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift share index",
-    "digest": "1657fbfc66c32476-8dd2725cbe02602d",
+    "digest": "b78e418059695683-bc433fe37d20ca2d",
     "claim": "safe",
     "reason": "init cuts base.count into count shares, the first larger of them one element larger, and lower is the end of the shares before position, so size(at:) elements follow lower.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift share range",
-    "digest": "5222bde01767b4ca-8dd2725cbe02602d",
+    "digest": "b68000b8cfd2fc19-bc433fe37d20ca2d",
     "claim": "safe",
     "reason": "size(at:) is zero or more: init cuts base.count into count shares, the first larger of them one element larger, and lower is the end of the shares before position, so the upper bound is at or after lower.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift size arithmetic",
-    "digest": "7de4783351ff44d2-ffec36d790bbfb96",
+    "digest": "7de4783351ff44d2-1f3d97ef7c0f8f4b",
     "claim": "safe",
     "reason": "position < larger holds here, and larger is a remainder of base.count by the number of shares, so size + 1 is at most base.count.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Shares.swift subscript precondition",
-    "digest": "ad9ded9fa3f9de65-804ba460138c1434",
+    "digest": "d300224c5a4bbd72-ff5791f775af9e4e",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Slice.Bounded.swift init range",
-    "digest": "e0e242aa972253bd-0f5719c8fda04c63",
+    "digest": "6032b2f005abc895-12fa2b0d574cb580",
     "claim": "safe",
     "reason": "The lower bound is zero, the smallest index, and the upper is made from the count of an array.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Bounded.swift makeIterator index",
-    "digest": "26306f2df9840afb-21f9039577309f07",
+    "digest": "7a54f36b28deb66e-4d1820b8a0670893",
     "claim": "safe",
     "reason": "offsets are the bounds in _bounds, which init(_:) sets to all of _elements and the subscript of a range only narrows.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Bounded.swift offsets range",
-    "digest": "4e85a8042db7e38e-fec236be6c25c160",
+    "digest": "2cef393dfcbed308-ba0ba77ca4d368d9",
     "claim": "safe",
     "reason": "_bounds is a range, so its lower bound is at or below its upper; both are at most the count of _elements, set in init(_:), so both fit in an Int and keep their order.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Bounded.swift subscript index",
-    "digest": "3eda4466ede94939-5ae23d7571189be2",
+    "digest": "92912551144dcd54-4d1820b8a0670893",
     "claim": "safe",
     "reason": "The precondition before it holds the position inside _bounds, which init(_:) sets to all of _elements and the subscript of a range only narrows.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Bounded.swift subscript precondition",
-    "digest": "a30a2445e01cff3e-5ae23d7571189be2",
+    "digest": "3f5917746fa377d4-4d1820b8a0670893",
     "claim": "precondition",
     "reason": "Collection.Protocol fixes subscript(_:), which can neither throw nor give nothing: the caller hands over an index inside the slice; the exit test 'an element outside the bounds of a slice stops' holds the first use outside.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Bounded.swift subscript precondition",
-    "digest": "d764f568f9fdc7d9-014b6fb877b41bec",
+    "digest": "7216c14b5019d842-581357951849e70d",
     "claim": "precondition",
     "reason": "Collection.Slice.Protocol fixes subscript(bounds:), which can neither throw nor give nothing: the caller hands over bounds inside the slice; the exit test 'a slice past either end of a slice stops' holds the first use outside.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Bounded.swift visible index",
-    "digest": "a02e80ba9ba7a240-e8bb4c8cbed462d0",
+    "digest": "dba82fbe9010e705-74053eeacff220f9",
     "claim": "safe",
     "reason": "offsets are the bounds in _bounds, which init(_:) sets to all of _elements and the subscript of a range only narrows.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Protocol.swift subscript call",
-    "digest": "0ba0c9df776ddf82-0b174d1b1698f62a",
+    "digest": "932e38d9952a37a3-f5290fa9c537b601",
     "claim": "precondition",
     "reason": "This subscript writes the open side of the bounds and hands them to subscript(bounds:), which Collection.Slice.Protocol fixes and which can neither throw nor give nothing: the bound is not before startIndex; the exit test 'a slice from past the end, or up to before the start, stops' holds one on each side.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Protocol.swift subscript call",
-    "digest": "3ad1a1f3fb466a8e-f7aee224974b665f",
+    "digest": "32deac6104f40280-07551c6dbf1ab331",
     "claim": "precondition",
     "reason": "This subscript writes the open side of the bounds and hands them to subscript(bounds:), which Collection.Slice.Protocol fixes and which can neither throw nor give nothing: the bound is not past endIndex; the exit test 'a slice from past the end, or up to before the start, stops' holds one on each side.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Protocol.swift subscript call",
-    "digest": "c972c7146fcffee0-f7aee224974b665f",
+    "digest": "fb9e3abca172db5f-07551c6dbf1ab331",
     "claim": "precondition",
     "reason": "This subscript writes the open side of the bounds and hands them to subscript(bounds:), which Collection.Slice.Protocol fixes and which can neither throw nor give nothing: the bound is not past endIndex; the exit test 'a slice from past the end, or up to before the start, stops' holds one on each side.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Protocol.swift subscript call",
-    "digest": "e5dbdd2178a4aeb5-0b174d1b1698f62a",
+    "digest": "6122d1a41525bdae-f5290fa9c537b601",
     "claim": "precondition",
     "reason": "This subscript writes the open side of the bounds and hands them to subscript(bounds:), which Collection.Slice.Protocol fixes and which can neither throw nor give nothing: the bound is not before startIndex; the exit test 'a slice from past the end, or up to before the start, stops' holds one on each side.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Protocol.swift subscript range",
-    "digest": "8579da5303e46653-0b174d1b1698f62a",
+    "digest": "928aa2a416ef2a96-0839a958deaa5177",
     "claim": "precondition",
     "reason": "This subscript writes the open side of the bounds and hands them to subscript(bounds:), which Collection.Slice.Protocol fixes and which can neither throw nor give nothing: the bound is not before startIndex; the exit test 'a slice from past the end, or up to before the start, stops' holds one on each side.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Protocol.swift subscript range",
-    "digest": "c149f95a8cbe521c-f7aee224974b665f",
+    "digest": "1b23b41d38a8fc1d-723550e9b0e72b02",
     "claim": "precondition",
     "reason": "This subscript writes the open side of the bounds and hands them to subscript(bounds:), which Collection.Slice.Protocol fixes and which can neither throw nor give nothing: the bound is not past endIndex; the exit test 'a slice from past the end, or up to before the start, stops' holds one on each side.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Protocol.swift subscript range",
-    "digest": "e30d146779e0ab9d-f7aee224974b665f",
+    "digest": "2cd74d3182396177-723550e9b0e72b02",
     "claim": "precondition",
     "reason": "This subscript writes the open side of the bounds and hands them to subscript(bounds:), which Collection.Slice.Protocol fixes and which can neither throw nor give nothing: the bound is not past endIndex; the exit test 'a slice from past the end, or up to before the start, stops' holds one on each side.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Slice.Protocol.swift subscript range",
-    "digest": "eebde8566260bcc5-0b174d1b1698f62a",
+    "digest": "efe969afeb6b8094-0839a958deaa5177",
     "claim": "precondition",
     "reason": "This subscript writes the open side of the bounds and hands them to subscript(bounds:), which Collection.Slice.Protocol fixes and which can neither throw nor give nothing: the bound is not before startIndex; the exit test 'a slice from past the end, or up to before the start, stops' holds one on each side.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Collection.Split.swift index arithmetic",
-    "digest": "1be055d0ba109ee3-f091c54db9853582",
+    "digest": "6beb88683744c673-6bbc3436be055ebe",
     "claim": "safe",
     "reason": "splits is .zero in the end index and else a count of separators from piece(from:after:), and each step back takes one off, so it stays above minus the count of base.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift index arithmetic",
-    "digest": "433ec8e604865e81-c893f6b0d1840cb5",
+    "digest": "a3a6aa4bcdec4be5-33d850834c881f81",
     "claim": "safe",
     "reason": "splits grows by one for each separator that index(after:) passes, so it stays below the count of base.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift index call",
-    "digest": "7a89b1cb1c315d8f-c893f6b0d1840cb5",
+    "digest": "1150d8d85cce6ee7-33d850834c881f81",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift index index",
-    "digest": "2b6a7c80b4b53aa9-f091c54db9853582",
+    "digest": "4b59eb8c2c990f25-6bbc3436be055ebe",
     "claim": "safe",
     "reason": "The precondition before it holds i > startIndex, so a separator stands before this piece, and with it an index.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift index index",
-    "digest": "674cd88edf1584a6-f091c54db9853582",
+    "digest": "a1821231d448f399-6bbc3436be055ebe",
     "claim": "safe",
     "reason": "$0 is an index that lastIndex found in base, so there is an index after it.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift index index",
-    "digest": "7ce7cf0d56ef5557-f091c54db9853582",
+    "digest": "3ffef64443243a80-6bbc3436be055ebe",
     "claim": "safe",
     "reason": "bound is base.endIndex or base.index(before:) of a later piece's start, so it is at or after base.startIndex.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift index index",
-    "digest": "ce594e9e4037bcf8-f091c54db9853582",
+    "digest": "38625d7c72e5e857-6bbc3436be055ebe",
     "claim": "safe",
     "reason": "upper is bound, or the index after an element before it, so it is a bound of base.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift index precondition",
-    "digest": "db751fcc5bea0226-c893f6b0d1840cb5",
+    "digest": "72d56796f59a77ee-33d850834c881f81",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift index precondition",
-    "digest": "ee56b193c689aacd-f091c54db9853582",
+    "digest": "eaf4de7c98923e0e-6bbc3436be055ebe",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(before:), which can neither throw nor give nothing: the caller hands over an index of this view after its start; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift index range",
-    "digest": "57cb60616e8dbf86-f091c54db9853582",
+    "digest": "959a8abd8ce3d703-6bbc3436be055ebe",
     "claim": "safe",
     "reason": "separator is found in base[..<upper], so the index after it is at or before upper; without one lower is base.startIndex.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift init call",
-    "digest": "c6bed74b55875272-910ad58904307a1e",
+    "digest": "207e3d08230d9a97-a37fb97bd5715b4c",
     "claim": "safe",
     "reason": "lower is base.startIndex, which is a bound of base, also of an empty one.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift last call",
-    "digest": "a1243a5d270b250c-99c64150fc884aa0",
+    "digest": "8c3635d429420b44-8786d65fd1893cb0",
     "claim": "safe",
     "reason": "The loop condition next < endIndex held for this index, so there is one after it.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift last call",
-    "digest": "c73bf1a91d381899-99c64150fc884aa0",
+    "digest": "ba27b6779586496e-8786d65fd1893cb0",
     "claim": "safe",
     "reason": "index(before:) reads last only where i is endIndex and i > startIndex, so startIndex is not the end.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift piece index",
-    "digest": "d61cb6ad34e5ed9b-c893f6b0d1840cb5",
+    "digest": "06d74b5fdbc55fe8-33d850834c881f81",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift piece index",
-    "digest": "e0c43fbfb8aec89e-c893f6b0d1840cb5",
+    "digest": "a2df6625f11b3e83-33d850834c881f81",
     "claim": "safe",
     "reason": "first is lower, or an index that firstIndex found in rest, or rest.endIndex, so it is a bound of rest.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift piece range",
-    "digest": "87f372bf851ca9b6-c893f6b0d1840cb5",
+    "digest": "4b0fa68301a87e2d-33d850834c881f81",
     "claim": "safe",
     "reason": "upper is found by firstIndex in rest[first...] and rest.endIndex is its end, so neither is before first.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift subscript index",
-    "digest": "f79cdd3c4b1496dc-60927b395a965256",
+    "digest": "a20ca6a921a0b2c4-a5bd6fdbf9e2b768",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Split.swift subscript precondition",
-    "digest": "61227cd9c844a3bb-60927b395a965256",
+    "digest": "b4aae2cb6b95cd75-a5bd6fdbf9e2b768",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift advanced index",
-    "digest": "1f41cc37c3013cf3-de2ed0f839f4db56",
+    "digest": "780f424dc763e71e-c454b2b301486ddb",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index arithmetic",
-    "digest": "ec5813fb07cf5d70-ba4fd8b0ef9fe05d",
+    "digest": "621faef131ef7153-6fca20e1a54c7952",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index call",
-    "digest": "0be24780b5d3697b-579244bee4277d5a",
+    "digest": "6ffdb6a94fed214a-ff79400e16c6428b",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index call",
-    "digest": "26d007d6c24fab72-0d8b3b4d55de217a",
+    "digest": "5088347e90d3f99c-c2aede686b93d9c1",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index call",
-    "digest": "2733b3860cc78692-579244bee4277d5a",
+    "digest": "6a2aeb79cb953e68-98560c1b1ac30e45",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index call",
-    "digest": "9ea37cac3a16180e-0d8b3b4d55de217a",
+    "digest": "e67d146c2ea83fbf-b45411b63aa2d67f",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index call",
-    "digest": "a3fbf93806894f95-0d8b3b4d55de217a",
+    "digest": "23feaf882f9e9a6c-53c07f909cb7250b",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index call",
-    "digest": "ffb1308497365c8f-41fc01ec31a51311",
+    "digest": "566fe614e6d4f451-d02219bede46f7df",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(before:), which can neither throw nor give nothing: the caller hands over an index of this view after its start; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index index",
-    "digest": "32fa47c01fa65658-f69c4144c8608270",
+    "digest": "a536f75f96dfd8e6-7a9b014ff69f5ae5",
     "claim": "safe",
     "reason": "The precondition before it holds i < endIndex, step is at least 1 by init, and the limit is the end of base.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index index",
-    "digest": "9b8b2da74e8ca528-41fc01ec31a51311",
+    "digest": "46cd342bac3ebc0e-c3701d8abda01000",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(before:), which can neither throw nor give nothing: the caller hands over an index of this view after its start; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index index",
-    "digest": "9fead71991162e2d-ba4fd8b0ef9fe05d",
+    "digest": "52269d2cb92016f2-6fca20e1a54c7952",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index precondition",
-    "digest": "4107a7751030bb69-579244bee4277d5a",
+    "digest": "aae3aadeb21f706a-98560c1b1ac30e45",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index precondition",
-    "digest": "d7e39635676b22f8-41fc01ec31a51311",
+    "digest": "23e79a269e47767a-c3701d8abda01000",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(before:), which can neither throw nor give nothing: the caller hands over an index of this view after its start; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift index precondition",
-    "digest": "e7ad2deaddedec72-f69c4144c8608270",
+    "digest": "257a2a8eaee8ef46-7a9b014ff69f5ae5",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift position arithmetic",
-    "digest": "1091f88df84c6b62-ba4fd8b0ef9fe05d",
+    "digest": "8a2d122f002aa69c-6fca20e1a54c7952",
     "claim": "safe",
     "reason": "init gives step the value max(Int(clamping: step), 1), so it is at least 1.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift position arithmetic",
-    "digest": "931a3826abb327a9-ba4fd8b0ef9fe05d",
+    "digest": "6f4ab26cc30c35bd-6fca20e1a54c7952",
     "claim": "safe",
     "reason": "There is a remainder here, so step is 2 or more and the quotient is at most half the largest Int.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift position index",
-    "digest": "1e0336c3947c411e-ba4fd8b0ef9fe05d",
+    "digest": "92219d98ca333ae3-6fca20e1a54c7952",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a move outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift steps arithmetic",
-    "digest": "85486f5d324658a2-0411587ffe08e3c1",
+    "digest": "a06adc9753333020-90a7d0bdb63eb878",
     "claim": "safe",
     "reason": "init gives step the value max(Int(clamping: step), 1), so it is at least 1.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Strided.swift steps arithmetic",
-    "digest": "bf1bf37ba2a6732a-0411587ffe08e3c1",
+    "digest": "8509c19765e3e6a7-90a7d0bdb63eb878",
     "claim": "safe",
     "reason": "A step of 1 leaves no remainder, and a larger one makes the quotient at most half the largest Int, so the sum fits.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift advanced call",
-    "digest": "8a3e18c119cce4af-906b6a3b7b6f11fc",
+    "digest": "560eeec504df8aaf-ee63d625e8863233",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift advanced index",
-    "digest": "c3d3b166b40d12d2-906b6a3b7b6f11fc",
+    "digest": "70aed004501bafd1-ee63d625e8863233",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift advanced range",
-    "digest": "c05c9cd275016465-906b6a3b7b6f11fc",
+    "digest": "ac2eb6cf6bc4aa17-ee63d625e8863233",
     "claim": "safe",
     "reason": "Both ends of range moved by the same distance, so they keep their order.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift distance call",
-    "digest": "73311ac34b31896e-e1ed0aa01bc8d864",
+    "digest": "96811f9730febf75-e325db9b51ac155f",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index call",
-    "digest": "0bd6045a1a2a7b25-3625d25ba67e4ae9",
+    "digest": "497f801fa9af2dab-46d17de23079e76e",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index call",
-    "digest": "2ec413dd09b320ca-074256c24c6f067b",
+    "digest": "3e88d85cb5559984-97479b5f26faf16a",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index call",
-    "digest": "7f0a0e33ba54d1f0-3625d25ba67e4ae9",
+    "digest": "14ad078c293e992d-c7de78df11166011",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index call",
-    "digest": "ba388cffd600159b-3625d25ba67e4ae9",
+    "digest": "284bb26e4ff141a4-ce46fd7871c46a8f",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:limitedBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index call",
-    "digest": "da7da1951006620f-074256c24c6f067b",
+    "digest": "d1f6f258a7d7538b-400d9347d7f4ea20",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index index",
-    "digest": "4ac17e0e9c5898bf-fcd981417b9887e8",
+    "digest": "e3371c8a4ad3831a-c96fd5bf0d94a561",
     "claim": "safe",
     "reason": "The precondition before it holds i > startIndex, so the view has a window and base has at least size elements.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index index",
-    "digest": "741399e3bbb61dc8-3bceaaebd8b14055",
+    "digest": "0704f0945f76add9-49879aedfa6774f0",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index index",
-    "digest": "b843ecb12af4e555-3bceaaebd8b14055",
+    "digest": "347190f6242787d4-49879aedfa6774f0",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index index",
-    "digest": "bc36990d9040cae3-62b80ff8614cefd8",
+    "digest": "f09226d2973ea90f-3cedb39367ce5187",
     "claim": "safe",
     "reason": "The guard before it holds range.upperBound < base.endIndex, and range.lowerBound is before it.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index index",
-    "digest": "e1a45beed80efab2-fcd981417b9887e8",
+    "digest": "64d292e53b22c7a7-c96fd5bf0d94a561",
     "claim": "safe",
     "reason": "The precondition before it holds i > startIndex, whose window starts at base.startIndex, so range.lowerBound is after that.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index index",
-    "digest": "e68c622ce102be10-fcd981417b9887e8",
+    "digest": "ee888f56d971d332-c96fd5bf0d94a561",
     "claim": "safe",
     "reason": "range.upperBound is after range.lowerBound, which the precondition holds after base.startIndex.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index precondition",
-    "digest": "109c68031fecfd79-fcd981417b9887e8",
+    "digest": "12c2b5a81ad04f8f-c96fd5bf0d94a561",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(before:), which can neither throw nor give nothing: the caller hands over an index of this view after its start; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index precondition",
-    "digest": "b9a695070960cebb-074256c24c6f067b",
+    "digest": "77a36f31d35ed8a1-97479b5f26faf16a",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller moves an index of this view by a distance that stays inside it; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index precondition",
-    "digest": "f1d86f78af6a36bd-62b80ff8614cefd8",
+    "digest": "6a78006913880309-3cedb39367ce5187",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(after:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index range",
-    "digest": "197e0f4a50f5e71e-3bceaaebd8b14055",
+    "digest": "674f6ddbdbdebd8e-49879aedfa6774f0",
     "claim": "safe",
     "reason": "The upper bound is lower moved forward by size, which is at least 1 by init.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index range",
-    "digest": "8531051ae873e149-fcd981417b9887e8",
+    "digest": "8eb330a5ebc406f5-c96fd5bf0d94a561",
     "claim": "safe",
     "reason": "Both ends of range moved back by one element, so they keep their order.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index range",
-    "digest": "a489fcc81a2e5190-62b80ff8614cefd8",
+    "digest": "538b7f96714f87ad-3cedb39367ce5187",
     "claim": "safe",
     "reason": "Both ends of range moved by one element, so they keep their order.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift index range",
-    "digest": "addbc3a96e7e52ac-fcd981417b9887e8",
+    "digest": "0eae8c159e365f77-c96fd5bf0d94a561",
     "claim": "safe",
     "reason": "The lower bound is base.endIndex moved back by size, which is at least 1 by init.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift init index",
-    "digest": "fcd7fae6df998a60-8184def7366b3f41",
+    "digest": "5f946ddf839c1cde-81d3ae0c38fd0150",
     "claim": "safe",
     "reason": "size is at least 1 by the line before, base.startIndex is an index of base, and the move stops at the limit base.endIndex: a size past the count gives nil.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift init range",
-    "digest": "c2d13a8e70fdf35b-8184def7366b3f41",
+    "digest": "f940d8c0f68c0638-81d3ae0c38fd0150",
     "claim": "safe",
     "reason": "$0 is base.startIndex moved forward by size, which is at least 1.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift position arithmetic",
-    "digest": "b058c53687a8c66a-3bceaaebd8b14055",
+    "digest": "ac4ecd5df19a4fbb-49879aedfa6774f0",
     "claim": "safe",
     "reason": "base.count is zero or more and size is from 1 to the largest Int by init, so the difference is above the smallest Int, and the sum is at most the count.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift position index",
-    "digest": "21359b83820c2579-3bceaaebd8b14055",
+    "digest": "3ea5a156bdbabb77-49879aedfa6774f0",
     "claim": "precondition",
     "reason": "Swift.Collection fixes index(_:offsetBy:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift steps arithmetic",
-    "digest": "966fda628af13834-e0bb045259a1e780",
+    "digest": "09c2600ad9c61866-51b4504691248cb3",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift steps arithmetic",
-    "digest": "9b50990a9422da43-e0bb045259a1e780",
+    "digest": "e1aee3a2f6decc58-51b4504691248cb3",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift steps index",
-    "digest": "053f71eb920aed29-e0bb045259a1e780",
+    "digest": "965e99b9c0907485-51b4504691248cb3",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift steps index",
-    "digest": "7539dbe27b1021ea-e0bb045259a1e780",
+    "digest": "c1142642e67f06b9-51b4504691248cb3",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift steps index",
-    "digest": "7f461b74bf8c5875-e0bb045259a1e780",
+    "digest": "551cac9312b5ecb4-51b4504691248cb3",
     "claim": "precondition",
     "reason": "Swift.Collection fixes distance(from:to:), which can neither throw nor give nothing: the caller hands over an index of this view; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift subscript index",
-    "digest": "3dafbe1c72f27bf9-e0bb045259a1e780",
+    "digest": "a4bbbb101a664b09-51b4504691248cb3",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Collection.Windows.swift subscript precondition",
-    "digest": "ecfc261d33b478a8-e0bb045259a1e780",
+    "digest": "be6220a4c167be37-51b4504691248cb3",
     "claim": "precondition",
     "reason": "Swift.Collection fixes subscript(position:), which can neither throw nor give nothing: the caller hands over an index of this view before its end; the exit test 'a use outside the bounds stops' holds the first use outside.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Property.Inout where Base is Collection.Protocol & ~Copyable, Tag == Collection.Max.swift callAsFunction call",
-    "digest": "3607d5c5ed23df4d-8492cb9c15fd7d7a",
+    "digest": "1a45dffe3420ca81-dec8197c9f52c3f8",
     "claim": "safe",
     "reason": "index(by:) gives nil for an empty base, and else an index that its loop read.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Property.Inout where Base is Collection.Protocol & ~Copyable, Tag == Collection.Max.swift index call",
-    "digest": "34f5b837b2a0d9be-8492cb9c15fd7d7a",
+    "digest": "55affde61c121566-dec8197c9f52c3f8",
     "claim": "safe",
     "reason": "The loop condition index < endIndex holds here, so index has an element.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Property.Inout where Base is Collection.Protocol & ~Copyable, Tag == Collection.Max.swift index call",
-    "digest": "82e21878a540a214-8492cb9c15fd7d7a",
+    "digest": "092221e4faad962c-dec8197c9f52c3f8",
     "claim": "safe",
     "reason": "bestIndex is startIndex, which the guard holds before endIndex, or an earlier index of the loop.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Property.Inout where Base is Collection.Protocol & ~Copyable, Tag == Collection.Min.swift callAsFunction call",
-    "digest": "03f171618a5f7b71-8492cb9c15fd7d7a",
+    "digest": "aaf45f63df619217-dec8197c9f52c3f8",
     "claim": "safe",
     "reason": "index(by:) gives nil for an empty base, and else an index that its loop read.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Property.Inout where Base is Collection.Protocol & ~Copyable, Tag == Collection.Min.swift index call",
-    "digest": "52976c6f6f1e8e88-8492cb9c15fd7d7a",
+    "digest": "0d12e3d536667ef9-dec8197c9f52c3f8",
     "claim": "safe",
     "reason": "bestIndex is startIndex, which the guard holds before endIndex, or an earlier index of the loop.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Property.Inout where Base is Collection.Protocol & ~Copyable, Tag == Collection.Min.swift index call",
-    "digest": "c8ca764fa6e10ebb-8492cb9c15fd7d7a",
+    "digest": "f11cbccd6950f0ba-dec8197c9f52c3f8",
     "claim": "safe",
     "reason": "The loop condition index < endIndex holds here, so index has an element.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Repetition/Cardinal.Range.swift callAsFunction index",
-    "digest": "f7c93fb5079240a9-50c1320d63b8444f",
+    "digest": "ae0ee5542a1f923d-163d3b5b09bfba7e",
     "claim": "safe",
     "reason": "end(in:) gives input.startIndex or an index that its closure made with input.index(after:), so it is a bound of input.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Repetition/Cardinal.Range.swift end index",
-    "digest": "fbaefe8fa748536f-0a4381be6c51da73",
+    "digest": "36e0a8a39ce63794-95fd3bfec506f8be",
     "claim": "safe",
     "reason": "position is input.startIndex or an index this closure gave before, and the condition before it takes nil at input.endIndex.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Repetition/Repetition where Bounds is Cardinal.Range.swift callAsFunction index",
-    "digest": "af279548eefd04f0-de9cccfb67aac46f",
+    "digest": "01df989056f131eb-163d3b5b09bfba7e",
     "claim": "safe",
     "reason": "end(in:) gives input.startIndex or an index that its closure made with input.index(after:), so it is a bound of input.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Repetition/Repetition where Bounds is Cardinal.Range.swift end call",
-    "digest": "6ffd4c40a3f02ebd-6dbcae5b552b1661",
+    "digest": "7255f843d795d253-1d6e0300cc58c66d",
     "claim": "safe",
     "reason": "position is input.startIndex or an index this closure gave before, and the guard holds it apart from input.endIndex before operation reads it.",
     "writer": 10063
   },
   {
     "place": "Sources/Collection/Repetition/Repetition where Bounds is Cardinal.Range.swift end index",
-    "digest": "20288fc3e1e6b2ed-f5bccb847b4d0171",
+    "digest": "62180ef6501c24f2-a04b3f8843691d00",
     "claim": "safe",
     "reason": "position is input.startIndex or an index this closure gave before, and the guard before it leaves at input.endIndex.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Repetition/Repetition where Bounds is Cardinal.Range.swift end index",
-    "digest": "7118f082bb05344d-f5bccb847b4d0171",
+    "digest": "cbbc5b5fb6ea833d-a04b3f8843691d00",
     "claim": "safe",
     "reason": "position is input.startIndex or an index this closure gave before, and the guard holds it apart from input.endIndex before operation reads it.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Search/Search.Selection where Pattern CustomCollection.swift end call",
-    "digest": "00aeeef5d085e674-8492cb9c15fd7d7a",
+    "digest": "70461dd5ec78c3ef-dec8197c9f52c3f8",
     "claim": "safe",
     "reason": "The condition end != input.endIndex stands before it, and end only moves by input.index(after:) from a position of input.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Search/Search.Selection where Pattern Swift.Collection.swift callAsFunction index",
-    "digest": "f395c7878e7368ac-de9cccfb67aac46f",
+    "digest": "762bc6b14c76487c-163d3b5b09bfba7e",
     "claim": "safe",
     "reason": "end(in:) gives an index that its closures made from input.startIndex with index(after:), so it is a bound of input.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Search/Search.Selection where Pattern Swift.Collection.swift end index",
-    "digest": "4976bb5ad17302da-81f26cfa8dc5f71d",
+    "digest": "a736b5db0cce876e-7dfb32636ee8ca22",
     "claim": "safe",
     "reason": "The guard before it leaves where end is input.endIndex.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Search/Search.Selection where Pattern Swift.Collection.swift end index",
-    "digest": "622ac13a4a24fd6f-81f26cfa8dc5f71d",
+    "digest": "e5b08b4242d21294-7dfb32636ee8ca22",
     "claim": "safe",
     "reason": "position is input.startIndex or an index this closure gave before, and the condition before it takes nil at input.endIndex.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Search/Search.Selection where Pattern Swift.Collection.swift end index",
-    "digest": "9524a26dedca68c6-81f26cfa8dc5f71d",
+    "digest": "730570aece40df3b-7dfb32636ee8ca22",
     "claim": "safe",
     "reason": "The condition end != input.endIndex stands before it, and end only moves by formIndex(after:) from a position of input.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Swift.Collection where Element is Equatable.swift firstIndex index",
-    "digest": "092e9c011ca290df-49cb976ac6119e07",
+    "digest": "4973c2bafb068216-605c26c07680825c",
     "claim": "safe",
     "reason": "The loop condition read self[position], so there is an index after position.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Swift.Collection where Element is Equatable.swift firstIndex index",
-    "digest": "4195f611ee0105bb-49cb976ac6119e07",
+    "digest": "b2f687fd218b0d80-605c26c07680825c",
     "claim": "safe",
     "reason": "The guard before it holds spare >= 0, and spare is count less the count of needle, so it is at most count.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Swift.Collection where Element is Equatable.swift firstIndex index",
-    "digest": "85bb2e7e4c9de5dd-49cb976ac6119e07",
+    "digest": "33b487098dc98b90-605c26c07680825c",
     "claim": "safe",
     "reason": "start is at most last, spare elements after startIndex, and position is one element further for each element of needle before sought, so it is before endIndex.",
-    "writer": 10063
+    "writer": 11692
   },
   {
     "place": "Sources/Collection/Swift.Collection where Element is Equatable.swift firstIndex index",
-    "digest": "d45035249534a7c8-49cb976ac6119e07",
+    "digest": "c819d12834f71da8-605c26c07680825c",
     "claim": "safe",
     "reason": "start is at most last, and needle is not empty here, for an empty one returns above, so last is before endIndex.",
-    "writer": 10063
+    "writer": 11692
   }
 ]
