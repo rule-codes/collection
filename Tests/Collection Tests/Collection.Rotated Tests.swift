@@ -1,6 +1,7 @@
 import Cardinal
 import Index
 import Ordinal
+import Standard_Library_Extensions_Test_Support
 import Tagged
 import Testing
 
@@ -223,7 +224,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
 extension `Collection Tests`.`Rotated collections preserve indexed elements under normalized offsets`
     .`Rotation preserves empty singleton and extreme offset behavior`
 {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `index before startIndex stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [1, 2, 3], startOffset: .one)
@@ -231,7 +232,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `index after endIndex stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [1, 2, 3], startOffset: .one)
@@ -239,7 +240,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `index offset past endIndex stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [1, 2, 3], startOffset: .one)
@@ -247,7 +248,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `index offset before startIndex stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [1, 2, 3], startOffset: .one)
@@ -255,7 +256,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `subscript at endIndex stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [1, 2, 3], startOffset: .one)
@@ -263,7 +264,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `subscript on an empty rotation stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [Int](), startOffset: .one)
@@ -278,7 +279,7 @@ extension `Collection Tests`.`Rotated collections preserve indexed elements unde
         #expect(rotated.index(rotated.endIndex, offsetBy: -3) == rotated.startIndex)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a distance to a place past every integer stops`() async {
         await #expect(processExitsWith: .failure) {
             let rotated = Collection.Rotated(base: [1, 2, 3], startOffset: .one)

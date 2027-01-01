@@ -4,6 +4,7 @@
     import Iterator
     import Ordinal
     import Tagged
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     private enum Node {}
@@ -74,7 +75,7 @@
     }
 
     extension `Tagged.Indexed Tests`.`Tagged Indexed View Tests`.`Edge Case` {
-        @Test(.timeLimit(.minutes(1))) func `an element past the end of the wrapped collection stops`() async {
+        @Test(.hang) func `an element past the end of the wrapped collection stops`() async {
             await #expect(processExitsWith: .failure) {
                 let nodes = Tagged<Node, Collection.Slice.Bounded<Int>>(_unchecked: Collection.Slice.Bounded([1, 2]))
                 _ = nodes[nodes.endIndex]
